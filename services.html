@@ -6,22 +6,22 @@
 <title>2516 Technologies — What You Gain</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&family=Roboto+Slab:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0A1628;--bg-card:#0F2144;--bg-card2:#0D1C3A;--accent:#4A7FFF;--accent-gold:#C9A84C;--text:#E8EEF8;--text-muted:#8A9BBC;--text-dim:#4A5A78;--border:rgba(74,127,255,0.12);--border-mid:rgba(74,127,255,0.26);--white:#FFFFFF;--jazz-dark:#1e3a8a;--jazz-blue:#3b82f6}
+:root{--bg:#fbf9f5;--bg-card:#f4efe6;--bg-card2:#efe8dc;--accent:#b5654a;--accent-gold:#5e6b52;--text:#2b2926;--text-muted:#6b6b6b;--text-dim:#7a746a;--border:rgba(43,41,38,0.12);--border-mid:rgba(43,41,38,0.26);--white:#2b2926;--jazz-dark:#5e6b52;--jazz-blue:#b5654a}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;font-weight:300;line-height:1.6}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;font-weight:300;line-height:1.6}
 ::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--accent)}
 
 /* NAV */
-.nav{position:fixed;top:0;left:0;right:0;z-index:200;display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:1.1rem 3.5rem;background:rgba(10,22,40,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:1.1rem 3.5rem;background:rgba(251,249,245,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
 .nav-brand{display:flex;align-items:center;gap:.9rem;text-decoration:none}
-.nav-wordmark{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--text)}
+.nav-wordmark{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--text)}
 .nav-links{display:flex;gap:0;list-style:none;justify-content:center}
 .nav-links a{display:block;padding:.45rem 1rem;font-size:.76rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color .2s}
 .nav-links a:hover{color:var(--text)} .nav-links a.active{color:var(--accent-gold)}
-.nav-cta{background:var(--accent-gold);color:#0A1628;padding:.58rem 1.35rem;border-radius:3px;font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:opacity .2s,transform .15s;white-space:nowrap}
+.nav-cta{background:var(--accent-gold);color:#fbf9f5;padding:.58rem 1.35rem;border-radius:3px;font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:opacity .2s,transform .15s;white-space:nowrap}
 .nav-cta:hover{opacity:.84;transform:translateY(-1px)}
 @media(max-width:768px){.nav{display:flex;justify-content:space-between;padding:1rem 1.5rem}.nav-astrato{display:none}}
 
@@ -56,7 +56,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);ove
 
 /* SECTION BASE */
 section{padding:6rem 3.5rem}.container{max-width:1160px;margin:0 auto}
-h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,3.2vw,2.8rem);line-height:1.12;letter-spacing:-.01em}
+h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2rem,3.2vw,2.8rem);line-height:1.12;letter-spacing:-.01em}
 .eyebrow{font-family:'DM Mono',monospace;font-size:.69rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:.7rem;margin-bottom:1.1rem}
 .eyebrow::before{content:'';width:24px;height:1px;background:var(--accent)}
 
@@ -66,7 +66,7 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,3
 .acc-tile{border:1px solid var(--border);border-radius:3px;transition:border-color .22s}
 .acc-tile.open{border-color:var(--accent)}
 .acc-header{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 2rem;cursor:pointer;user-select:none}
-.acc-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;color:var(--text)}
+.acc-title{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:400;color:var(--text)}
 .acc-icon{font-size:1.4rem;color:var(--accent);font-weight:300;line-height:1;transition:transform .3s;flex-shrink:0;margin-left:1rem}
 .acc-tile.open .acc-icon{transform:rotate(45deg)}
 .acc-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
@@ -78,9 +78,9 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,3
 .acc-body-inner .btn-primary{margin-top:1.5rem}
 
 /* FOOTER */
-.footer{background:#060F1E;padding:2.75rem 3.5rem;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem}
+.footer{background:#e3dccf;padding:2.75rem 3.5rem;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem}
 .footer-brand{display:flex;align-items:center;gap:.85rem}
-.footer-wordmark{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted)}
+.footer-wordmark{font-family:'Fraunces',serif;font-size:.95rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted)}
 .footer-links{display:flex;gap:2rem;list-style:none;justify-content:center;flex-wrap:wrap}
 .footer-links a{font-size:.73rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);text-decoration:none;transition:color .2s}
 .footer-links a:hover{color:var(--accent)}
@@ -104,36 +104,32 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,3
 .hamburger.active .hamburger-line:nth-child(1){transform:rotate(45deg) translate(7px,7px)}
 .hamburger.active .hamburger-line:nth-child(2){opacity:0}
 .hamburger.active .hamburger-line:nth-child(3){transform:rotate(-45deg) translate(7px,-7px)}
-.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(10,22,40,0.98);border-bottom:1px solid var(--border);padding:1.5rem;flex-direction:column;gap:0;z-index:199}
+.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(251,249,245,0.98);border-bottom:1px solid var(--border);padding:1.5rem;flex-direction:column;gap:0;z-index:199}
 .mobile-menu.open{display:flex}
 .mobile-menu a{display:block;padding:0.9rem 0;font-size:0.82rem;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;border-bottom:1px solid var(--border);transition:color .2s}
 .mobile-menu a:last-child{border-bottom:none}
 .mobile-menu a:hover{color:var(--text)}
 .mobile-menu a.active{color:var(--accent-gold)}
-.mobile-menu .nav-cta{background:var(--accent-gold);color:#0A1628;padding:0.7rem 1.2rem;border-radius:3px;text-align:center;margin-top:0.8rem;font-weight:600;border-bottom:none}
+.mobile-menu .nav-cta{background:var(--accent-gold);color:#fbf9f5;padding:0.7rem 1.2rem;border-radius:3px;text-align:center;margin-top:0.8rem;font-weight:600;border-bottom:none}
 @media(max-width:768px){.hamburger{display:flex}.nav-links{display:none}}
+/*warm-theme*/.btn-primary{background:#b5654a}.btn-primary:hover{background:#9d553c;opacity:1}
 </style>
 </head>
 <body>
 
 <nav class="nav">
   <a href="index.html" class="nav-brand">
-    <img src="2516_logo_horizontal_dark_web (1).png" alt="2516 Technologies" style="height:32px;width:auto;">
+    <img src="2516_logo_horizontal_light_warm.png" alt="2516 Technologies" style="height:32px;width:auto;">
   </a>
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="services.html" class="active">What You Gain</a></li>
-    <li><a href="assessment.html">Data Health Check</a></li>
-    <li><a href="pharma.html">Pre-Commercial Pharma</a></li>
     <li><a href="studio.html">Studio</a></li>
     <li><a href="speaking.html">Speaking</a></li>
     <li><a href="about.html">About</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
-  <a href="https://astrato.io" target="_blank" rel="noopener" class="nav-astrato" style="display:flex;align-items:center;gap:.6rem;text-decoration:none;opacity:.6;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.6">
-    <img src="Astrato_logo-removebg-preview.png" alt="Astrato Analytics" style="height:20px;width:auto;">
-    <span style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);line-height:1.3">Official Partner</span>
-  </a>
+  <a href="contact.html" class="nav-cta nav-astrato">Book a Call</a>
   <button class="hamburger" aria-label="Toggle menu">
     <span class="hamburger-line"></span>
     <span class="hamburger-line"></span>
@@ -143,13 +139,11 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,3
 <div class="mobile-menu">
   <a href="index.html">Home</a>
   <a href="services.html" class="active">What You Gain</a>
-  <a href="pharma.html">Pre-Commercial Pharma</a>
   <a href="studio.html">Studio</a>
   <a href="speaking.html">Speaking</a>
   <a href="about.html">About</a>
   <a href="contact.html">Contact</a>
   <a href="contact.html" class="nav-cta">Book a Call</a>
-  <a href="assessment.html" class="nav-cta">Data Health Check</a>
 </div>
 
 <!-- HERO -->
@@ -162,8 +156,8 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,3
       <div class="hero-bar hero-bar-4"></div>
     </div>
     <div class="eyebrow" style="justify-content:center">What You Gain</div>
-    <h2>Every engagement is built around one outcome: better decisions, faster.</h2>
-    <p class="hero-subhead">No retainers. No vague deliverables. Every offering is scoped, structured, and designed to create measurable return for your organization.</p>
+    <h2>Practical systems for businesses that run lean.</h2>
+    <p class="hero-subhead">Start with an audit, then build only what makes sense. Pricing is agreed together, around your goals, budget, and timeline.</p>
   </div>
 </section>
 
@@ -172,23 +166,19 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,3
   <div class="container">
     <div class="acc-list">
 
-      <div class="offering-tile" style="border-color:rgba(201,168,76,.3)">
-        <h3>Commercial Data Foundation</h3>
-        <p>For growth-stage companies and established teams preparing for a major decision — a new platform, an AI initiative, a product launch, or a market expansion. A fixed-scope assessment that reviews your data environment and gives leadership a clear roadmap before technology decisions become expensive to unwind.</p>
-        <a href="assessment.html" style="display:inline-block;margin-top:1.25rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-gold);text-decoration:none">Take the Data Health Check →</a>
-      </div>
-
       <div class="acc-tile">
         <div class="acc-header">
-          <span class="acc-title">Modernize Reporting &amp; Decision-Making</span>
+          <span class="acc-title">Audit &amp; Roadmap</span>
           <span class="acc-icon">+</span>
         </div>
         <div class="acc-body">
           <div class="acc-body-inner">
             <div class="acc-label">What's involved</div>
-            <p>We assess your current reporting environment, identify what's creating noise and delay, and rebuild your dashboards and data flows around the decisions that actually matter to leadership. The result is a single trusted system your team uses instead of workarounds.</p>
+            <p>A two-week review of your systems, data, or app: what you have, what is slowing you down, and what to build first. You finish with a written roadmap that includes scope, timeline, and a price for the build.</p>
             <div class="acc-label">What you gain</div>
-            <p>Faster executive decisions. Less time spent reconciling reports. A reporting environment that reflects how your business actually runs.</p>
+            <p>Clarity before you spend. A plan you can hand to us, to another developer, or to your team.</p>
+            <div class="acc-label">Investment</div>
+            <p>Starts at $6,500. We set the final figure together, based on scope.</p>
             <a href="contact.html" class="btn-primary">Book a Strategy Call →</a>
           </div>
         </div>
@@ -196,15 +186,15 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,3
 
       <div class="acc-tile">
         <div class="acc-header">
-          <span class="acc-title">Move from High-Code to Low-Code Analytics</span>
+          <span class="acc-title">Custom Tools &amp; Automation</span>
           <span class="acc-icon">+</span>
         </div>
         <div class="acc-body">
           <div class="acc-body-inner">
             <div class="acc-label">What's involved</div>
-            <p>We migrate complex, developer-dependent analytics environments to modern low-code platforms — reducing your technical debt and giving your operations team direct control over reporting without waiting on engineering.</p>
+            <p>We build internal apps, tools, and workflows around how your team actually operates, and consolidate scattered systems into one source of truth. No off-the-shelf software that makes you change how you work.</p>
             <div class="acc-label">What you gain</div>
-            <p>Lower maintenance cost. Faster iteration. Analytics your business owns, not your IT department.</p>
+            <p>Eliminated bottlenecks and manual re-entry. Tools your team will use.</p>
             <a href="contact.html" class="btn-primary">Book a Strategy Call →</a>
           </div>
         </div>
@@ -212,15 +202,15 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,3
 
       <div class="acc-tile">
         <div class="acc-header">
-          <span class="acc-title">Build a Complete Decision Platform in 30 Days</span>
+          <span class="acc-title">AI Agents for Scheduling &amp; Workflows</span>
           <span class="acc-icon">+</span>
         </div>
         <div class="acc-body">
           <div class="acc-body-inner">
             <div class="acc-label">What's involved</div>
-            <p>In four structured weeks, we connect your data sources, define your key metrics, and deliver a fully operational reporting system with live dashboards, automated data flows, and an insight layer — ready for leadership on day 31.</p>
+            <p>We build controlled AI agents for specific jobs: scheduling and appointments, lead follow-up, answering routine questions, and summarizing information. Each one has clear limits and a human in the loop where it matters.</p>
             <div class="acc-label">What you gain</div>
-            <p>A production-ready decision platform in one month. Fixed scope. Fixed price. No open-ended engagement.</p>
+            <p>Leads that do not go cold, fewer back-and-forth emails, and time back for your team without adding headcount.</p>
             <a href="contact.html" class="btn-primary">Book a Strategy Call →</a>
           </div>
         </div>
@@ -228,15 +218,15 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,3
 
       <div class="acc-tile">
         <div class="acc-header">
-          <span class="acc-title">AI Audit</span>
+          <span class="acc-title">Prototype to Production</span>
           <span class="acc-icon">+</span>
         </div>
         <div class="acc-body">
           <div class="acc-body-inner">
             <div class="acc-label">What's involved</div>
-            <p>We conduct a structured review of your data environment, workflows, and organizational readiness to identify where AI creates real leverage — and where it creates risk. You receive a prioritized roadmap, not a vendor pitch.</p>
+            <p>Built something in Bolt, Lovable, or a similar tool? We review the code and architecture, then add the real backend, security, integrations, and launch checklist it needs. The audit comes first so you know what it takes.</p>
             <div class="acc-label">What you gain</div>
-            <p>Clarity on where to invest. Protection from costly missteps. A credible path to AI adoption that holds up under scrutiny.</p>
+            <p>An app you can put in front of real customers, and a stack you fully own with no vendor lock-in.</p>
             <a href="contact.html" class="btn-primary">Book a Strategy Call →</a>
           </div>
         </div>
@@ -244,15 +234,15 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,3
 
       <div class="acc-tile">
         <div class="acc-header">
-          <span class="acc-title">AI Agents for Data &amp; Workflows</span>
+          <span class="acc-title">AI Readiness Review</span>
           <span class="acc-icon">+</span>
         </div>
         <div class="acc-body">
           <div class="acc-body-inner">
             <div class="acc-label">What's involved</div>
-            <p>We design and deploy controlled AI agents scoped to specific business processes — retrieving information, summarizing data, routing decisions, and automating repeatable tasks. Every agent is built with governance and auditability in mind.</p>
+            <p>A focused review of your workflows and data to show where AI will pay off, where it adds risk, and what to fix first. You get a short, prioritized list rather than a vendor pitch.</p>
             <div class="acc-label">What you gain</div>
-            <p>Operational capacity without headcount. Faster internal response times. AI that works within your risk tolerance.</p>
+            <p>Know where to invest, and avoid expensive missteps.</p>
             <a href="contact.html" class="btn-primary">Book a Strategy Call →</a>
           </div>
         </div>
@@ -260,40 +250,45 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,3
 
       <div class="acc-tile">
         <div class="acc-header">
-          <span class="acc-title">Custom Tools for Internal Processes</span>
+          <span class="acc-title">The Small Business Stack (Coming Soon)</span>
           <span class="acc-icon">+</span>
         </div>
         <div class="acc-body">
           <div class="acc-body-inner">
             <div class="acc-label">What's involved</div>
-            <p>We build purpose-built internal tools — dashboards, workflow apps, automations — designed around how your team actually operates. No off-the-shelf software that requires your team to adapt. Built for your process, your data, your people.</p>
+            <p>A ready-made back office for founders and solopreneurs: a CRM with pipelines, a brand website with contact and inquiry forms, sales and website analytics, and tracked links. We set it up for you in about a day.</p>
             <div class="acc-label">What you gain</div>
-            <p>Eliminated bottlenecks. Tools your team actually uses. Operational efficiency that compounds over time.</p>
-            <a href="contact.html" class="btn-primary">Book a Strategy Call →</a>
+            <p>The essentials running quickly, so you can focus on your product and your customers.</p>
+            <div class="acc-label">Investment</div>
+            <p>Priced together to fit your budget.</p>
+            <a href="mailto:mark@2516technologies.com?subject=Waitlist%3A%20The%20Small%20Business%20Stack&body=Hi%20Mark%2C%0A%0APlease%20add%20me%20to%20the%20waitlist%20for%20The%20Small%20Business%20Stack.%0A%0AName%3A%0ABusiness%3A%0AWhat%20I%27d%20like%20to%20use%20it%20for%3A%0A" class="btn-primary">Join the Waitlist →</a>
           </div>
         </div>
       </div>
 
       <div class="acc-tile">
         <div class="acc-header">
-          <span class="acc-title">Launch AI-Enabled Apps Quickly and Safely</span>
+          <span class="acc-title">2516 Lookout (Coming Soon)</span>
           <span class="acc-icon">+</span>
         </div>
         <div class="acc-body">
           <div class="acc-body-inner">
             <div class="acc-label">What's involved</div>
-            <p>We take your concept or prototype from idea to production — building the backend infrastructure, data integrations, agent architecture, and launch framework needed to go live with confidence. Built for regulated environments where moving fast and moving safely are not opposites.</p>
+            <p>An AI analyst for business owners. Ask questions about your numbers in plain English and get text or email alerts when something crosses a threshold you set. Comes as a starter kit plus a setup session.</p>
             <div class="acc-label">What you gain</div>
-            <p>A production-ready AI application. Shorter time to value. A launch you can stand behind in front of clients, auditors, or investors.</p>
-            <a href="contact.html" class="btn-primary">Book a Strategy Call →</a>
+            <p>Answers on demand without a data analyst on staff.</p>
+            <div class="acc-label">Investment</div>
+            <p>Priced together to fit your budget.</p>
+            <a href="mailto:mark@2516technologies.com?subject=Waitlist%3A%202516%20Lookout&body=Hi%20Mark%2C%0A%0APlease%20add%20me%20to%20the%20waitlist%20for%202516%20Lookout.%0A%0AName%3A%0ABusiness%3A%0AWhat%20I%27d%20like%20to%20use%20it%20for%3A%0A" class="btn-primary">Join the Waitlist →</a>
           </div>
         </div>
       </div>
 
       <div style="margin-top:3.5rem;padding:2rem;background:var(--bg-card);border:1px solid var(--border-mid);border-radius:3px;text-align:center">
-        <div class="eyebrow" style="justify-content:center;margin-bottom:.75rem">Not Sure Where You Stand?</div>
-        <p style="font-size:.96rem;color:var(--text-muted);max-width:480px;margin:0 auto 1.5rem;line-height:1.72">Take The Data Health Check — 10 questions, 5 minutes, and an honest look at where your data and systems stand today.</p>
-        <a href="assessment.html" class="btn-primary">Take The Data Health Check →</a>
+        <div class="eyebrow" style="justify-content:center;margin-bottom:.75rem">Not Sure Where to Start?</div>
+        <p style="font-size:.96rem;color:var(--text-muted);max-width:480px;margin:0 auto 1.5rem;line-height:1.72">Book a free 30-minute call. We will talk through what is slowing you down and point you to the right first step.</p>
+        <a href="contact.html" class="btn-primary">Book a Strategy Call →</a>
+        <p style="font-size:.8rem;color:var(--text-dim);margin-top:1.25rem">Migrating off Qlik Sense? <a href="modernization.html" style="color:var(--accent);text-decoration:none">See the migration program</a>.</p>
       </div>
 
     </div>

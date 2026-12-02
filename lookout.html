@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2516 Lookout — AI Analyst for Small Business | 2516 Technologies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf9f5;--bg-card:#f4efe6;--bg-card2:#efe8dc;--accent:#b5654a;--accent-gold:#5e6b52;--text:#2b2926;--text-muted:#6b6b6b;--text-dim:#7a746a;--border:rgba(43,41,38,0.12);--border-mid:rgba(43,41,38,0.26);--white:#2b2926;--jazz-dark:#5e6b52;--jazz-blue:#b5654a}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;font-weight:300;line-height:1.6}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--accent)}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:1.1rem 3.5rem;background:rgba(251,249,245,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-brand{display:flex;align-items:center;gap:.9rem;text-decoration:none}
+.nav-wordmark{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--text)}
+.nav-links{display:flex;gap:0;list-style:none;justify-content:center}
+.nav-links a{display:block;padding:.45rem 1rem;font-size:.76rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--text)} .nav-links a.active{color:var(--accent-gold)}
+.nav-cta{background:var(--accent-gold);color:#fbf9f5;padding:.58rem 1.35rem;border-radius:3px;font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:opacity .2s,transform .15s;white-space:nowrap}
+.nav-cta:hover{opacity:.84;transform:translateY(-1px)}
+@media(max-width:768px){.nav{display:flex;justify-content:space-between;padding:1rem 1.5rem}.nav-astrato{display:none}}
+
+/* HERO */
+.hero{min-height:60vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:140px 24px 80px;position:relative;overflow:hidden}
+.hero-content{position:relative;z-index:1;max-width:760px;margin:0 auto;text-align:center;opacity:0;transform:translateY(24px);animation:fadeInUp 0.6s ease-out forwards}
+@keyframes fadeInUp{to{opacity:1;transform:translateY(0)}}
+.hero-jazz-bars{display:flex;align-items:center;gap:8px;margin-bottom:40px;height:100px;justify-content:center}
+.hero-bar{width:16px;border-radius:50px;opacity:0;transform:scaleY(0);transform-origin:center;animation:heroBarGrow 0.8s cubic-bezier(0.34,1.56,0.64,1) forwards}
+.hero-bar-1{height:35px;background:var(--jazz-dark);animation-delay:0.1s}
+.hero-bar-2{height:100px;background:var(--jazz-blue);animation-delay:0.25s}
+.hero-bar-3{height:55px;background:var(--jazz-dark);animation-delay:0.4s}
+.hero-bar-4{height:80px;background:var(--jazz-blue);animation-delay:0.55s}
+@keyframes heroBarGrow{0%{transform:scaleY(0);opacity:0}60%{opacity:1}100%{transform:scaleY(1);opacity:1}}
+.hero-subhead{font-size:clamp(15px,2.5vw,17px);line-height:1.8;max-width:560px;margin:1.25rem auto 0;color:var(--text-muted)}
+
+/* BUTTONS */
+.btn-primary{display:inline-block;background:var(--accent);color:#fff;padding:.9rem 2.1rem;border-radius:3px;font-size:.78rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:opacity .2s,transform .15s;border:none;cursor:pointer}
+.btn-primary:hover{opacity:.84;transform:translateY(-2px)}
+
+/* FOOTER JAZZ BARS */
+.jazz-bars{display:flex;align-items:flex-end;gap:3px;height:28px}
+.bar{width:5px;border-radius:2px 2px 0 0;transform-origin:bottom}
+.bar1{height:16px;background:var(--jazz-dark);animation:b1 1.8s ease-in-out infinite}
+.bar2{height:28px;background:var(--jazz-blue);animation:b2 1.8s ease-in-out infinite .2s}
+.bar3{height:20px;background:var(--jazz-dark);animation:b3 1.8s ease-in-out infinite .4s}
+.bar4{height:24px;background:var(--jazz-blue);animation:b4 1.8s ease-in-out infinite .1s}
+@keyframes b1{0%,100%{height:16px}50%{height:9px}}
+@keyframes b2{0%,100%{height:28px}50%{height:14px}}
+@keyframes b3{0%,100%{height:20px}50%{height:28px}}
+@keyframes b4{0%,100%{height:24px}50%{height:11px}}
+
+/* SECTION BASE */
+section{padding:6rem 3.5rem}.container{max-width:1160px;margin:0 auto}
+h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2rem,3.2vw,2.8rem);line-height:1.12;letter-spacing:-.01em}
+.eyebrow{font-family:'DM Mono',monospace;font-size:.69rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:.7rem;margin-bottom:1.1rem}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--accent)}
+
+/* ACCORDION */
+.acc-section{background:var(--bg)}
+.acc-list{display:flex;flex-direction:column;gap:.75rem}
+.acc-tile{border:1px solid var(--border);border-radius:3px;transition:border-color .22s}
+.acc-tile.open{border-color:var(--accent)}
+.acc-header{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 2rem;cursor:pointer;user-select:none}
+.acc-title{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:400;color:var(--text)}
+.acc-icon{font-size:1.4rem;color:var(--accent);font-weight:300;line-height:1;transition:transform .3s;flex-shrink:0;margin-left:1rem}
+.acc-tile.open .acc-icon{transform:rotate(45deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.acc-tile.open .acc-body{max-height:800px}
+.acc-body-inner{padding:0 2rem 2rem}
+.acc-label{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:1.25rem 0 .5rem}
+.acc-label:first-child{margin-top:0}
+.acc-body-inner p{font-size:.9rem;color:var(--text-muted);line-height:1.72}
+.acc-body-inner .btn-primary{margin-top:1.5rem}
+
+/* FOOTER */
+.footer{background:#e3dccf;padding:2.75rem 3.5rem;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem}
+.footer-brand{display:flex;align-items:center;gap:.85rem}
+.footer-wordmark{font-family:'Fraunces',serif;font-size:.95rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted)}
+.footer-links{display:flex;gap:2rem;list-style:none;justify-content:center;flex-wrap:wrap}
+.footer-links a{font-size:.73rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--accent)}
+.footer-right{text-align:right;font-size:.72rem;color:var(--text-dim);letter-spacing:.04em}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav{padding:1rem 1.5rem} .nav-links{display:none}
+  .hero{padding:100px 16px 48px}
+  section{padding:4rem 1.5rem}
+  .footer{grid-template-columns:1fr;text-align:center} .footer-right{text-align:center}
+}
+@media(max-width:640px){
+  .acc-header{padding:1.25rem 1.5rem}
+  .acc-body-inner{padding:0 1.5rem 1.5rem}
+}
+
+/* HAMBURGER */
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.hamburger-line{width:22px;height:2px;background:var(--text);border-radius:2px;transition:all 0.3s}
+.hamburger.active .hamburger-line:nth-child(1){transform:rotate(45deg) translate(7px,7px)}
+.hamburger.active .hamburger-line:nth-child(2){opacity:0}
+.hamburger.active .hamburger-line:nth-child(3){transform:rotate(-45deg) translate(7px,-7px)}
+.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(251,249,245,0.98);border-bottom:1px solid var(--border);padding:1.5rem;flex-direction:column;gap:0;z-index:199}
+.mobile-menu.open{display:flex}
+.mobile-menu a{display:block;padding:0.9rem 0;font-size:0.82rem;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;border-bottom:1px solid var(--border);transition:color .2s}
+.mobile-menu a:last-child{border-bottom:none}
+.mobile-menu a:hover{color:var(--text)}
+.mobile-menu a.active{color:var(--accent-gold)}
+.mobile-menu .nav-cta{background:var(--accent-gold);color:#fbf9f5;padding:0.7rem 1.2rem;border-radius:3px;text-align:center;margin-top:0.8rem;font-weight:600;border-bottom:none}
+@media(max-width:768px){.hamburger{display:flex}.nav-links{display:none}}
+/*warm-theme*/.btn-primary{background:#b5654a}.btn-primary:hover{background:#9d553c;opacity:1}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand">
+    <img src="2516_logo_horizontal_light_warm.png" alt="2516 Technologies" style="height:32px;width:auto;">
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">What You Gain</a></li>
+    <li><a href="studio.html" class="active">Studio</a></li>
+    <li><a href="speaking.html">Speaking</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta nav-astrato">Book a Call</a>
+  <button class="hamburger" aria-label="Toggle menu">
+    <span class="hamburger-line"></span>
+    <span class="hamburger-line"></span>
+    <span class="hamburger-line"></span>
+  </button>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="services.html">What You Gain</a>
+  <a href="studio.html" class="active">Studio</a>
+  <a href="speaking.html">Speaking</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="nav-cta">Book a Call</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-jazz-bars">
+      <div class="hero-bar hero-bar-1"></div>
+      <div class="hero-bar hero-bar-2"></div>
+      <div class="hero-bar hero-bar-3"></div>
+      <div class="hero-bar hero-bar-4"></div>
+    </div>
+    <div class="eyebrow" style="justify-content:center">Studio · Coming Soon</div>
+    <h2>2516 Lookout</h2>
+    <p class="hero-subhead">An AI analyst for small business owners. Ask questions about your numbers in plain English, and get an alert when something needs your attention.</p>
+    <div class="hero-actions">
+      <a href="mailto:mark@2516technologies.com?subject=Waitlist%3A%202516%20Lookout&body=Hi%20Mark%2C%0A%0APlease%20add%20me%20to%20the%20waitlist%20for%202516%20Lookout.%0A%0AName%3A%0ABusiness%3A%0AWhat%20I%27d%20like%20to%20use%20it%20for%3A%0A" class="btn-primary">Join the Waitlist →</a>
+      <a href="studio.html" class="btn-outline">Back to Studio</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding:4rem 3.5rem">
+  <div class="container">
+    <div class="eyebrow">What It Will Do</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2rem" class="lookout-grid">
+      <div class="offering-tile">
+        <h3>Ask in plain English</h3>
+        <p>"How did last month compare to the one before?" Type a question about your business and get an answer, without learning a dashboard.</p>
+      </div>
+      <div class="offering-tile">
+        <h3>Get alerts that matter</h3>
+        <p>Set the thresholds you care about. When something crosses one, Lookout sends you a text or email so you hear about it first.</p>
+      </div>
+      <div class="offering-tile">
+        <h3>Made for owners</h3>
+        <p>No data team and no analyst needed. It is meant for the person running the business and wearing every hat.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:3.5rem;padding:2rem;background:var(--bg-card);border:1px solid var(--border-mid);border-radius:3px;text-align:center">
+      <div class="eyebrow" style="justify-content:center;margin-bottom:.75rem">Where It Stands</div>
+      <p style="font-size:.96rem;color:var(--text-muted);max-width:560px;margin:0 auto 1.5rem;line-height:1.72">Lookout is in development and has not launched yet. Today it is demonstrated with data from a fictional company. If you would like to try it when it is ready, or shape what it does for your business, join the waitlist.</p>
+      <a href="mailto:mark@2516technologies.com?subject=Waitlist%3A%202516%20Lookout&body=Hi%20Mark%2C%0A%0APlease%20add%20me%20to%20the%20waitlist%20for%202516%20Lookout.%0A%0AName%3A%0ABusiness%3A%0AWhat%20I%27d%20like%20to%20use%20it%20for%3A%0A" class="btn-primary">Join the Waitlist →</a>
+    </div>
+  </div>
+</section>
+<style>
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:2rem}
+.btn-outline{display:inline-block;background:transparent;color:var(--text);padding:.9rem 2.1rem;border-radius:3px;font-size:.78rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid var(--border-mid);transition:border-color .2s,color .2s}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.offering-tile{background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:2rem 1.75rem;transition:border-color .22s,transform .22s}
+.offering-tile:hover{border-color:var(--accent);transform:translateY(-3px)}
+.offering-tile h3{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:400;color:var(--text);margin-bottom:.65rem}
+.offering-tile p{font-size:.84rem;color:var(--text-muted);line-height:1.65}
+</style>
+<style>@media(max-width:900px){.lookout-grid{grid-template-columns:1fr!important}}</style>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">
+    <div class="jazz-bars" style="height:22px">
+      <div class="bar bar1" style="animation-duration:2.2s"></div>
+      <div class="bar bar2" style="animation-duration:2.2s"></div>
+      <div class="bar bar3" style="animation-duration:2.2s"></div>
+      <div class="bar bar4" style="animation-duration:2.2s"></div>
+    </div>
+    <span class="footer-wordmark">2516 Technologies</span>
+  </div>
+  <div class="footer-right">© 2026 2516 Technologies<br>All rights reserved.</div>
+</footer>
+
+<script>
+const hamburger = document.querySelector('.hamburger');
+const mobileMenu = document.querySelector('.mobile-menu');
+if (hamburger && mobileMenu) {
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('open');
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('open');
+    }
+  });
+}
+
+const tiles = document.querySelectorAll('.acc-tile');
+tiles.forEach(tile => {
+  tile.querySelector('.acc-header').addEventListener('click', () => {
+    const isOpen = tile.classList.contains('open');
+    tiles.forEach(t => t.classList.remove('open'));
+    if (!isOpen) tile.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>

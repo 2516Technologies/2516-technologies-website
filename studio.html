@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Writing — 2516 Technologies</title>
-  <meta name="description" content="Perspectives on Decision Intelligence, data strategy, and the future of AI in regulated industries." />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&family=Roboto+Slab:wght@300;400;500&display=swap" rel="stylesheet" />
+  <meta name="description" content="Perspectives, case studies, and projects from 2516 Technologies on data strategy, AI, and building practical tools for small and mid-size businesses." />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg:#0A1628;--bg-card:#0F2144;--bg-card2:#0D1C3A;
-      --accent:#4A7FFF;--accent-gold:#C9A84C;
-      --text:#E8EEF8;--text-muted:#8A9BBC;--text-dim:#4A5A78;
-      --border:rgba(74,127,255,0.12);--border-mid:rgba(74,127,255,0.26);
-      --white:#FFFFFF;--jazz-dark:#1e3a8a;--jazz-blue:#3b82f6;
-      --dark:#0A1628;--darker:#060F1E;--navy:#1e3a8a;--blue:#3b82f6;
-      --gold:#C9A84C;
+      --bg:#fbf9f5;--bg-card:#f4efe6;--bg-card2:#efe8dc;
+      --accent:#b5654a;--accent-gold:#5e6b52;
+      --text:#2b2926;--text-muted:#6b6b6b;--text-dim:#7a746a;
+      --border:rgba(43,41,38,0.12);--border-mid:rgba(43,41,38,0.26);
+      --white:#2b2926;--jazz-dark:#5e6b52;--jazz-blue:#b5654a;
+      --dark:#fbf9f5;--darker:#e3dccf;--navy:#5e6b52;--blue:#b5654a;
+      --gold:#5e6b52;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,33 +22,33 @@
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       background: var(--dark);
       color: var(--text);
       line-height: 1.6;
     }
 
     /* NAV */
-    .nav{position:fixed;top:0;left:0;right:0;z-index:200;display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:1.1rem 3.5rem;background:rgba(10,22,40,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:200;display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:1.1rem 3.5rem;background:rgba(251,249,245,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
     .nav-brand{display:flex;align-items:center;gap:.9rem;text-decoration:none}
-    .nav-wordmark{font-family:"Cormorant Garamond",serif;font-size:1.05rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--text)}
+    .nav-wordmark{font-family:"Fraunces",serif;font-size:1.05rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--text)}
     .nav-links{display:flex;gap:0;list-style:none;justify-content:center}
     .nav-links a{display:block;padding:.45rem 1rem;font-size:.76rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color .2s}
     .nav-links a:hover{color:var(--text)} .nav-links a.active{color:var(--accent-gold)}
-    .nav-cta{background:var(--accent-gold);color:#0A1628;padding:.58rem 1.35rem;border-radius:3px;font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:opacity .2s,transform .15s;white-space:nowrap}
+    .nav-cta{background:var(--accent-gold);color:#fbf9f5;padding:.58rem 1.35rem;border-radius:3px;font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:opacity .2s,transform .15s;white-space:nowrap}
     .nav-cta:hover{opacity:.84;transform:translateY(-1px)}
     .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
     .hamburger-line{width:22px;height:2px;background:var(--text);border-radius:2px;transition:all 0.3s}
     .hamburger.active .hamburger-line:nth-child(1){transform:rotate(45deg) translate(7px,7px)}
     .hamburger.active .hamburger-line:nth-child(2){opacity:0}
     .hamburger.active .hamburger-line:nth-child(3){transform:rotate(-45deg) translate(7px,-7px)}
-    .mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(10,22,40,0.98);border-bottom:1px solid var(--border);padding:1.5rem;flex-direction:column;gap:0;z-index:199}
+    .mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(251,249,245,0.98);border-bottom:1px solid var(--border);padding:1.5rem;flex-direction:column;gap:0;z-index:199}
     .mobile-menu.open{display:flex}
     .mobile-menu a{display:block;padding:0.9rem 0;font-size:0.82rem;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;border-bottom:1px solid var(--border);transition:color .2s}
     .mobile-menu a:last-child{border-bottom:none}
     .mobile-menu a:hover{color:var(--text)}
     .mobile-menu a.active{color:var(--accent-gold)}
-    .mobile-menu .nav-cta{background:var(--accent-gold);color:#0A1628;padding:0.7rem 1.2rem;border-radius:3px;text-align:center;margin-top:0.8rem;font-weight:600;border-bottom:none}
+    .mobile-menu .nav-cta{background:var(--accent-gold);color:#fbf9f5;padding:0.7rem 1.2rem;border-radius:3px;text-align:center;margin-top:0.8rem;font-weight:600;border-bottom:none}
     @media(max-width:768px){.hamburger{display:flex}.nav-links{display:none}.nav{padding:1rem 1.5rem}}
 
     /* HERO */
@@ -64,8 +64,8 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 60% 0%, rgba(59,130,246,0.12) 0%, transparent 60%),
-                  radial-gradient(ellipse at 20% 100%, rgba(201,168,76,0.08) 0%, transparent 50%);
+      background: radial-gradient(ellipse at 60% 0%, rgba(201,121,90,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 100%, rgba(43,41,38,0.08) 0%, transparent 50%);
     }
 
     .page-hero-inner {
@@ -75,7 +75,7 @@
     }
 
     .page-hero h1 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Fraunces', serif;
       font-size: clamp(2.8rem, 6vw, 4rem);
       font-weight: 300;
       color: var(--white);
@@ -91,7 +91,7 @@
 
     .page-hero p {
       font-size: 1rem;
-      color: rgba(255,255,255,0.6);
+      color: rgba(43,41,38,0.6);
       font-weight: 300;
       max-width: 480px;
       margin: 0 auto 2rem;
@@ -106,8 +106,8 @@
 
     /* FILTER BAR */
     .filter-bar {
-      background: rgba(255,255,255,0.04);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(43,41,38,0.04);
+      border-bottom: 1px solid rgba(43,41,38,0.08);
       padding: 0 2rem;
       display: flex;
       align-items: center;
@@ -117,12 +117,12 @@
 
     .filter-btn {
       padding: 1rem 1.4rem;
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 0.82rem;
       font-weight: 500;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
+      color: rgba(43,41,38,0.4);
       background: none;
       border: none;
       border-bottom: 2px solid transparent;
@@ -131,7 +131,7 @@
       transition: color 0.2s, border-color 0.2s;
     }
 
-    .filter-btn:hover { color: rgba(255,255,255,0.8); }
+    .filter-btn:hover { color: rgba(43,41,38,0.8); }
     .filter-btn.active {
       color: var(--white);
       border-bottom-color: var(--gold);
@@ -152,8 +152,8 @@
 
     /* ARTICLE CARD */
     .article-card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(43,41,38,0.05);
+      border: 1px solid rgba(43,41,38,0.1);
       border-radius: 2px;
       overflow: hidden;
       display: flex;
@@ -165,7 +165,7 @@
 
     .article-card:hover {
       transform: translateY(-3px);
-      background: rgba(255,255,255,0.08);
+      background: rgba(43,41,38,0.08);
       box-shadow: 0 12px 40px rgba(0,0,0,0.3);
     }
 
@@ -213,12 +213,12 @@
 
     .card-date {
       font-size: 0.78rem;
-      color: rgba(255,255,255,0.35);
+      color: rgba(43,41,38,0.35);
       font-weight: 300;
     }
 
     .card-title {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Fraunces', serif;
       font-size: 1.5rem;
       font-weight: 500;
       line-height: 1.25;
@@ -228,7 +228,7 @@
 
     .card-excerpt {
       font-size: 0.9rem;
-      color: rgba(255,255,255,0.5);
+      color: rgba(43,41,38,0.5);
       line-height: 1.65;
       font-weight: 300;
     }
@@ -239,7 +239,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-top: 1px solid rgba(255,255,255,0.08);
+      border-top: 1px solid rgba(43,41,38,0.08);
       margin-top: 1.4rem;
     }
 
@@ -266,7 +266,7 @@
 
     .card-tag {
       font-size: 0.75rem;
-      color: rgba(255,255,255,0.3);
+      color: rgba(43,41,38,0.3);
       font-weight: 300;
       font-style: italic;
     }
@@ -320,7 +320,7 @@
     }
 
     .substack-cta-text h3 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Fraunces', serif;
       font-size: 1.6rem;
       font-weight: 400;
       color: var(--white);
@@ -329,7 +329,7 @@
 
     .substack-cta-text p {
       font-size: 0.9rem;
-      color: rgba(255,255,255,0.5);
+      color: rgba(43,41,38,0.5);
       font-weight: 300;
     }
 
@@ -340,7 +340,7 @@
       padding: 0.85rem 2rem;
       background: var(--gold);
       color: var(--dark);
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 0.85rem;
       font-weight: 500;
       letter-spacing: 0.04em;
@@ -362,7 +362,7 @@
       color: var(--gold);
       margin-bottom: 1.5rem;
       padding-bottom: 0.6rem;
-      border-bottom: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(43,41,38,0.2);
     }
     .posts-grid {
       display: grid;
@@ -371,8 +371,8 @@
       margin-bottom: 3rem;
     }
     .post-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(43,41,38,0.04);
+      border: 1px solid rgba(43,41,38,0.09);
       border-radius: 2px;
       overflow: hidden;
     }
@@ -381,7 +381,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 0.9rem 1.2rem;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
+      border-bottom: 1px solid rgba(43,41,38,0.07);
     }
     .post-embed { width: 100%; border: none; display: block; }
 
@@ -392,7 +392,7 @@
       object-fit: cover;
       object-position: center top;
       display: block;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
+      border-bottom: 1px solid rgba(43,41,38,0.07);
     }
     .article-card.featured .card-image { height: 200px; }
 
@@ -402,16 +402,16 @@
       .filter-select-wrap {
         display: block;
         padding: 0.75rem 2rem;
-        background: rgba(255,255,255,0.03);
-        border-bottom: 1px solid rgba(255,255,255,0.07);
+        background: rgba(43,41,38,0.03);
+        border-bottom: 1px solid rgba(43,41,38,0.07);
       }
       .filter-select {
         width: 100%;
-        background: rgba(255,255,255,0.06);
-        border: 1px solid rgba(255,255,255,0.15);
+        background: rgba(43,41,38,0.06);
+        border: 1px solid rgba(43,41,38,0.15);
         border-radius: 2px;
         padding: 0.7rem 1rem;
-        font-family: "DM Sans", sans-serif;
+        font-family: "Inter", sans-serif;
         font-size: 0.82rem;
         font-weight: 500;
         letter-spacing: 0.05em;
@@ -436,8 +436,8 @@
       margin-bottom: 3rem;
     }
     .project-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(43,41,38,0.04);
+      border: 1px solid rgba(43,41,38,0.09);
       border-radius: 2px;
       overflow: hidden;
       display: flex;
@@ -448,13 +448,13 @@
     }
     .project-card:hover {
       transform: translateY(-3px);
-      background: rgba(255,255,255,0.07);
+      background: rgba(43,41,38,0.07);
       box-shadow: 0 16px 48px rgba(0,0,0,0.4);
     }
     .project-screenshot {
       height: 200px;
       overflow: hidden;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
+      border-bottom: 1px solid rgba(43,41,38,0.07);
     }
     .project-body {
       padding: 1.6rem 1.6rem 0;
@@ -498,8 +498,8 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 40%, rgba(59,130,246,0.08) 0%, transparent 65%),
-                  radial-gradient(ellipse at 80% 80%, rgba(201,168,76,0.06) 0%, transparent 50%);
+      background: radial-gradient(ellipse at 50% 40%, rgba(201,121,90,0.08) 0%, transparent 65%),
+                  radial-gradient(ellipse at 80% 80%, rgba(43,41,38,0.06) 0%, transparent 50%);
       pointer-events: none;
     }
 
@@ -513,8 +513,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(201,168,76,0.1);
-      border: 1px solid rgba(201,168,76,0.25);
+      background: rgba(43,41,38,0.1);
+      border: 1px solid rgba(43,41,38,0.25);
       border-radius: 100px;
       padding: 5px 16px;
       font-size: 0.72rem;
@@ -540,7 +540,7 @@
     }
 
     .coming-soon h2 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Fraunces', serif;
       font-size: clamp(2.2rem, 5vw, 3.2rem);
       font-weight: 300;
       color: var(--white);
@@ -556,7 +556,7 @@
 
     .coming-soon p {
       font-size: 0.95rem;
-      color: rgba(255,255,255,0.5);
+      color: rgba(43,41,38,0.5);
       font-weight: 300;
       line-height: 1.7;
       margin-bottom: 2.5rem;
@@ -573,7 +573,7 @@
       content: '';
       flex: 1;
       height: 1px;
-      background: rgba(255,255,255,0.08);
+      background: rgba(43,41,38,0.08);
     }
 
     .coming-soon-bars {
@@ -586,13 +586,13 @@
       display: block;
       width: 5px;
       border-radius: 3px;
-      background: rgba(201,168,76,0.4);
+      background: rgba(43,41,38,0.4);
       animation: bar-dance 1.4s ease-in-out infinite;
     }
     .coming-soon-bars span:nth-child(1) { height: 12px; animation-delay: 0s; }
-    .coming-soon-bars span:nth-child(2) { height: 22px; animation-delay: 0.2s; background: rgba(59,130,246,0.5); }
+    .coming-soon-bars span:nth-child(2) { height: 22px; animation-delay: 0.2s; background: rgba(201,121,90,0.5); }
     .coming-soon-bars span:nth-child(3) { height: 16px; animation-delay: 0.4s; }
-    .coming-soon-bars span:nth-child(4) { height: 28px; animation-delay: 0.6s; background: rgba(59,130,246,0.5); }
+    .coming-soon-bars span:nth-child(4) { height: 28px; animation-delay: 0.6s; background: rgba(201,121,90,0.5); }
 
     @keyframes bar-dance {
       0%, 100% { transform: scaleY(1); opacity: 0.5; }
@@ -605,10 +605,10 @@
       gap: 8px;
       padding: 0.8rem 1.8rem;
       background: transparent;
-      border: 1px solid rgba(255,255,255,0.15);
+      border: 1px solid rgba(43,41,38,0.15);
       border-radius: 2px;
-      color: rgba(255,255,255,0.6);
-      font-family: 'DM Sans', sans-serif;
+      color: rgba(43,41,38,0.6);
+      font-family: 'Inter', sans-serif;
       font-size: 0.82rem;
       font-weight: 400;
       letter-spacing: 0.04em;
@@ -620,28 +620,24 @@
       border-color: var(--gold);
       color: var(--gold);
     }
-  </style>
+  /*warm-theme*/.btn-primary{background:#b5654a}.btn-primary:hover{background:#9d553c;opacity:1}
+</style>
 </head>
 <body>
 
 <nav class="nav">
   <a href="index.html" class="nav-brand">
-    <img src="2516_logo_horizontal_dark_web (1).png" alt="2516 Technologies" style="height:32px;width:auto;">
+    <img src="2516_logo_horizontal_light_warm.png" alt="2516 Technologies" style="height:32px;width:auto;">
   </a>
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="services.html">What You Gain</a></li>
-    <li><a href="assessment.html">Data Health Check</a></li>
-    <li><a href="pharma.html">Pre-Commercial Pharma</a></li>
     <li><a href="studio.html" class="active">Studio</a></li>
     <li><a href="speaking.html">Speaking</a></li>
     <li><a href="about.html">About</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
-  <a href="https://astrato.io" target="_blank" rel="noopener" class="nav-astrato" style="display:flex;align-items:center;gap:.6rem;text-decoration:none;opacity:.6;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.6">
-    <img src="Astrato_logo-removebg-preview.png" alt="Astrato Analytics" style="height:20px;width:auto;">
-    <span style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);line-height:1.3">Official Partner</span>
-  </a>
+  <a href="contact.html" class="nav-cta nav-astrato">Book a Call</a>
   <button class="hamburger" id="hamburger" aria-label="Toggle menu">
     <span class="hamburger-line"></span>
     <span class="hamburger-line"></span>
@@ -651,14 +647,11 @@
 <div class="mobile-menu" id="mobile-menu">
   <a href="index.html">Home</a>
   <a href="services.html">What You Gain</a>
-  <a href="assessment.html">Data Health Check</a>
-  <a href="pharma.html">Pre-Commercial Pharma</a>
   <a href="studio.html" class="active">Studio</a>
   <a href="speaking.html">Speaking</a>
   <a href="about.html">About</a>
   <a href="contact.html">Contact</a>
   <a href="contact.html" class="nav-cta">Book a Call</a>
-  <a href="assessment.html" class="nav-cta">Data Health Check</a>
 </div>
 
   <!-- HERO -->
@@ -710,152 +703,110 @@
 
   <!-- RESOURCES SECTION -->
   <div data-source="download" style="max-width:1140px; margin: 1.5rem auto 0; padding: 0 2rem;">
-    <div style="font-size:0.7rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:#C9A84C; margin-bottom:1rem; padding-bottom:0.5rem; border-bottom: 1px solid rgba(201,168,76,0.2);">Free Resources</div>
+    <div style="font-size:0.7rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:#5e6b52; margin-bottom:1rem; padding-bottom:0.5rem; border-bottom: 1px solid rgba(43,41,38,0.2);">Free Resources</div>
     <div style="display:flex; flex-direction:column; gap:0.75rem;">
     <a href="2516_Commercial_Data_Stack_Case_Study.pdf" download
        style="display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
-              background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2);
+              background: rgba(43,41,38,0.06); border: 1px solid rgba(43,41,38,0.2);
               border-radius:2px; padding:1.1rem 1.6rem; text-decoration:none;
               transition: background 0.2s, border-color 0.2s;">
       <div style="display:flex; align-items:center; gap:1rem;">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" style="flex-shrink:0;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5e6b52" stroke-width="1.5" style="flex-shrink:0;">
           <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
           <polyline points="14 2 14 8 20 8"/>
           <line x1="12" y1="18" x2="12" y2="12"/>
           <polyline points="9 15 12 18 15 15"/>
         </svg>
         <div>
-          <div style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:500; color:#ffffff; line-height:1.2;">Commercial Data Stack Case Study &mdash; 2516 Technologies</div>
-          <div style="font-size:0.76rem; color:rgba(255,255,255,0.38); margin-top:3px; font-weight:300;">How a pre-commercial pharma team built an AI-ready data infrastructure from scratch &middot; End-to-end case study</div>
+          <div style="font-family:'Fraunces',serif; font-size:1.1rem; font-weight:500; color:#2b2926; line-height:1.2;">Commercial Data Stack Case Study &mdash; 2516 Technologies</div>
+          <div style="font-size:0.76rem; color:rgba(43,41,38,0.38); margin-top:3px; font-weight:300;">Selected work: how a pre-commercial pharma team built an AI-ready data infrastructure from scratch in 90 days &middot; End-to-end case study</div>
         </div>
       </div>
-      <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:#C9A84C; white-space:nowrap;">
+      <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:#5e6b52; white-space:nowrap;">
         Download <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
     <a href="qlik-astrato-complete-guide.pdf" download
        style="display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
-              background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2);
+              background: rgba(43,41,38,0.06); border: 1px solid rgba(43,41,38,0.2);
               border-radius:2px; padding:1.1rem 1.6rem; text-decoration:none;
               transition: background 0.2s, border-color 0.2s;">
       <div style="display:flex; align-items:center; gap:1rem;">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" style="flex-shrink:0;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5e6b52" stroke-width="1.5" style="flex-shrink:0;">
           <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
           <polyline points="14 2 14 8 20 8"/>
           <line x1="12" y1="18" x2="12" y2="12"/>
           <polyline points="9 15 12 18 15 15"/>
         </svg>
         <div>
-          <div style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:500; color:#ffffff; line-height:1.2;">Migrating from Qlik Sense to Astrato &mdash; Complete Guide</div>
-          <div style="font-size:0.76rem; color:rgba(255,255,255,0.38); margin-top:3px; font-weight:300;">18-page practitioner reference &middot; QVD exports, semantic layer, Set Analysis, Variables, Master Items</div>
+          <div style="font-family:'Fraunces',serif; font-size:1.1rem; font-weight:500; color:#2b2926; line-height:1.2;">Migrating from Qlik Sense to Astrato &mdash; Complete Guide</div>
+          <div style="font-size:0.76rem; color:rgba(43,41,38,0.38); margin-top:3px; font-weight:300;">18-page practitioner reference &middot; QVD exports, semantic layer, Set Analysis, Variables, Master Items</div>
         </div>
       </div>
-      <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:#C9A84C; white-space:nowrap;">
+      <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:#5e6b52; white-space:nowrap;">
         Download <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
     <a href="2516_Agent_Architecture_OnePager.pdf" download
        style="display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
-              background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2);
+              background: rgba(43,41,38,0.06); border: 1px solid rgba(43,41,38,0.2);
               border-radius:2px; padding:1.1rem 1.6rem; text-decoration:none;
               transition: background 0.2s, border-color 0.2s;">
       <div style="display:flex; align-items:center; gap:1rem;">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" style="flex-shrink:0;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5e6b52" stroke-width="1.5" style="flex-shrink:0;">
           <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
           <polyline points="14 2 14 8 20 8"/>
           <line x1="12" y1="18" x2="12" y2="12"/>
           <polyline points="9 15 12 18 15 15"/>
         </svg>
         <div>
-          <div style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:500; color:#ffffff; line-height:1.2;">The 2-Step Agent Architecture That Keeps Token Costs Down</div>
-          <div style="font-size:0.76rem; color:rgba(255,255,255,0.38); margin-top:3px; font-weight:300;">How to isolate your data layer from your LLM &mdash; 60&ndash;80% reduction in token spend &middot; 1-page reference</div>
+          <div style="font-family:'Fraunces',serif; font-size:1.1rem; font-weight:500; color:#2b2926; line-height:1.2;">The 2-Step Agent Architecture That Keeps Token Costs Down</div>
+          <div style="font-size:0.76rem; color:rgba(43,41,38,0.38); margin-top:3px; font-weight:300;">How to isolate your data layer from your LLM &mdash; 60&ndash;80% reduction in token spend &middot; 1-page reference</div>
         </div>
       </div>
-      <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:#C9A84C; white-space:nowrap;">
-        Download <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </span>
-    </a>
-    <a href="2516-one-pagers.pdf" download
-       style="display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
-              background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2);
-              border-radius:2px; padding:1.1rem 1.6rem; text-decoration:none;
-              transition: background 0.2s, border-color 0.2s;">
-      <div style="display:flex; align-items:center; gap:1rem;">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" style="flex-shrink:0;">
-          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
-          <polyline points="14 2 14 8 20 8"/>
-          <line x1="12" y1="18" x2="12" y2="12"/>
-          <polyline points="9 15 12 18 15 15"/>
-        </svg>
-        <div>
-          <div style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:500; color:#ffffff; line-height:1.2;">2516 Technologies &mdash; Service One-Pagers</div>
-          <div style="font-size:0.76rem; color:rgba(255,255,255,0.38); margin-top:3px; font-weight:300;">Data Infrastructure Modernization &middot; AI Readiness &middot; Compliance &amp; Audit Readiness &middot; Analytics Strategy</div>
-        </div>
-      </div>
-      <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:#C9A84C; white-space:nowrap;">
-        Download <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </span>
-    </a>
-    <a href="2516-Company-Overview.pdf" download
-       style="display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
-              background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2);
-              border-radius:2px; padding:1.1rem 1.6rem; text-decoration:none;
-              transition: background 0.2s, border-color 0.2s;">
-      <div style="display:flex; align-items:center; gap:1rem;">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" style="flex-shrink:0;">
-          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
-          <polyline points="14 2 14 8 20 8"/>
-          <line x1="12" y1="18" x2="12" y2="12"/>
-          <polyline points="9 15 12 18 15 15"/>
-        </svg>
-        <div>
-          <div style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:500; color:#ffffff; line-height:1.2;">2516 Technologies &mdash; Company Overview Deck</div>
-          <div style="font-size:0.76rem; color:rgba(255,255,255,0.38); margin-top:3px; font-weight:300;">The problem, the philosophy, proven results, and who we serve &middot; 8 slides</div>
-        </div>
-      </div>
-      <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:#C9A84C; white-space:nowrap;">
+      <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:#5e6b52; white-space:nowrap;">
         Download <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
     <a href="mark_henning_resume.pdf" download
        style="display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
-              background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2);
+              background: rgba(43,41,38,0.06); border: 1px solid rgba(43,41,38,0.2);
               border-radius:2px; padding:1.1rem 1.6rem; text-decoration:none;
               transition: background 0.2s, border-color 0.2s;">
       <div style="display:flex; align-items:center; gap:1rem;">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" style="flex-shrink:0;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5e6b52" stroke-width="1.5" style="flex-shrink:0;">
           <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
           <polyline points="14 2 14 8 20 8"/>
           <line x1="12" y1="18" x2="12" y2="12"/>
           <polyline points="9 15 12 18 15 15"/>
         </svg>
         <div>
-          <div style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:500; color:#ffffff; line-height:1.2;">Mark Henning &mdash; Resume</div>
-          <div style="font-size:0.76rem; color:rgba(255,255,255,0.38); margin-top:3px; font-weight:300;">Director, Data &amp; AI Strategy &middot; Fractional CDO &middot; 15+ years in regulated industries</div>
+          <div style="font-family:'Fraunces',serif; font-size:1.1rem; font-weight:500; color:#2b2926; line-height:1.2;">Mark Henning &mdash; Resume</div>
+          <div style="font-size:0.76rem; color:rgba(43,41,38,0.38); margin-top:3px; font-weight:300;">Director, Data &amp; AI Strategy &middot; Fractional CDO &middot; 15+ years in regulated industries</div>
         </div>
       </div>
-      <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:#C9A84C; white-space:nowrap;">
+      <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:#5e6b52; white-space:nowrap;">
         Download <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
     <a href="RAG_Capabilities_Nuclear_Industry.pdf" download
        style="display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
-              background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2);
+              background: rgba(43,41,38,0.06); border: 1px solid rgba(43,41,38,0.2);
               border-radius:2px; padding:1.1rem 1.6rem; text-decoration:none;
               transition: background 0.2s, border-color 0.2s;">
       <div style="display:flex; align-items:center; gap:1rem;">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" style="flex-shrink:0;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5e6b52" stroke-width="1.5" style="flex-shrink:0;">
           <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
           <polyline points="14 2 14 8 20 8"/>
           <line x1="12" y1="18" x2="12" y2="12"/>
           <polyline points="9 15 12 18 15 15"/>
         </svg>
         <div>
-          <div style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:500; color:#ffffff; line-height:1.2;">RAG in the Nuclear Industry &mdash; Capabilities Brief</div>
-          <div style="font-size:0.76rem; color:rgba(255,255,255,0.38); margin-top:3px; font-weight:300;">How Retrieval-Augmented Generation transforms documentation access in high-compliance environments &middot; 4-page brief</div>
+          <div style="font-family:'Fraunces',serif; font-size:1.1rem; font-weight:500; color:#2b2926; line-height:1.2;">RAG in the Nuclear Industry &mdash; Capabilities Brief</div>
+          <div style="font-size:0.76rem; color:rgba(43,41,38,0.38); margin-top:3px; font-weight:300;">How Retrieval-Augmented Generation transforms documentation access in high-compliance environments &middot; 4-page brief</div>
         </div>
       </div>
-      <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:#C9A84C; white-space:nowrap;">
+      <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:#5e6b52; white-space:nowrap;">
         Download <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
@@ -1172,67 +1123,6 @@
 
     </div><!-- /articles-grid -->
 
-    <!-- LINKEDIN POSTS SECTION -->
-    <div class="section-label" data-source="linkedin" style="margin-top:3rem;">LinkedIn Posts</div>
-    <div class="posts-grid" id="posts-grid">
-
-
-      <div class="post-card" data-source="linkedin">
-        <div class="post-card-header">
-          <span class="source-badge linkedin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</span>
-          <span class="card-date">Apr 2026</span>
-        </div>
-        <iframe class="post-embed" src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7452078800315699200?collapsed=1" height="538" frameborder="0" allowfullscreen="" title="Solving the Cascading Variable Loop in Astrato"></iframe>
-      </div>
-
-      <div class="post-card" data-source="linkedin">
-        <div class="post-card-header">
-          <span class="source-badge linkedin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</span>
-          <span class="card-date">Apr 2026</span>
-        </div>
-        <div style="padding: 1.4rem 1.6rem;">
-          <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: rgba(255,255,255,0.85); line-height: 1.65; margin-bottom: 1rem;">We started 2516 Technologies because we kept seeing the same problem. Pharma companies. Defense contractors. Financial institutions. All sitting on years of valuable data — and none of it ready for what AI actually requires.</p>
-          <p style="font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.6; margin-bottom: 1.2rem;">The models aren&#39;t the hard part. The foundation is. That&#39;s what we do.</p>
-          <a href="https://www.linkedin.com/company/2516-technologies" target="_blank" rel="noopener"
-             style="font-size: 0.78rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
-            Follow on LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="post-card" data-source="linkedin">
-        <div class="post-card-header">
-          <span class="source-badge linkedin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</span>
-          <span class="card-date">May 21, 2026</span>
-        </div>
-        <iframe class="post-embed" src="https://www.linkedin.com/embed/feed/update/urn:li:share:7463255689281593345?collapsed=1" height="459" frameborder="0" allowfullscreen="" title="LinkedIn post"></iframe>
-      </div>
-
-      <div class="post-card" data-source="linkedin">
-        <div class="post-card-header">
-          <span class="source-badge linkedin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</span>
-          <span class="card-date">May 20, 2026</span>
-        </div>
-        <iframe class="post-embed" src="https://www.linkedin.com/embed/feed/update/urn:li:share:7462604502421057537?collapsed=1" height="459" frameborder="0" allowfullscreen="" title="LinkedIn post"></iframe>
-      </div>
-
-      <div class="post-card" data-source="linkedin">
-        <div class="post-card-header">
-          <span class="source-badge linkedin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</span>
-          <span class="card-date">May 7, 2026</span>
-        </div>
-        <iframe class="post-embed" src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7457083883075895296?collapsed=1" height="611" frameborder="0" allowfullscreen="" title="LinkedIn post"></iframe>
-      </div>
-
-      <div class="post-card" data-source="linkedin">
-        <div class="post-card-header">
-          <span class="source-badge linkedin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</span>
-          <span class="card-date">May 7, 2026</span>
-        </div>
-        <iframe class="post-embed" src="https://www.linkedin.com/embed/feed/update/urn:li:share:7457500942171828224?collapsed=1" height="459" frameborder="0" allowfullscreen="" title="LinkedIn post"></iframe>
-      </div>
-
-    </div><!-- /posts-grid -->
 
   <!-- PROJECTS SECTION -->
   <div class="section-label" data-source="project" style="margin-top:3rem;">Built by 2516</div>
@@ -1243,21 +1133,85 @@
       </div>
       <div class="project-body">
         <div class="project-meta">
-          <span class="source-badge" style="background:rgba(201,168,76,0.12);color:var(--gold);font-size:0.68rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:3px 10px;border-radius:2px;">Built with Claude API</span>
+          <span class="source-badge" style="background:rgba(43,41,38,0.12);color:var(--gold);font-size:0.68rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:3px 10px;border-radius:2px;">Built with Claude API</span>
           <span class="card-date">2026</span>
         </div>
         <h2 class="card-title" style="font-size:1.6rem;margin:0.75rem 0 0.5rem;">Swatchd</h2>
-        <p style="font-size:0.85rem;color:rgba(255,255,255,0.5);font-style:italic;margin-bottom:0.75rem;">A color tool built for colorblind developers — in 20 minutes, on a phone.</p>
+        <p style="font-size:0.85rem;color:rgba(43,41,38,0.5);font-style:italic;margin-bottom:0.75rem;">A color tool built for colorblind developers — in 20 minutes, on a phone.</p>
         <p class="card-excerpt">Swatchd helps colorblind coders identify colors, preview how they appear across different types of colorblindness, and generate complementary palettes they can actually use. Built with Claude. Free, no signup, works on desktop and mobile.</p>
         <div style="margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:0.5rem;">
-          <span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(59,130,246,0.15);color:#60a5fa;font-weight:500;">Claude API</span>
-          <span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(59,130,246,0.15);color:#60a5fa;font-weight:500;">JavaScript</span>
-          <span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(59,130,246,0.15);color:#60a5fa;font-weight:500;">Mobile-first</span>
+          <span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">Claude API</span>
+          <span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">JavaScript</span>
+          <span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">Mobile-first</span>
         </div>
       </div>
-      <div class="card-bottom" style="border-top:1px solid rgba(255,255,255,0.08);padding:1.2rem 1.6rem;display:flex;align-items:center;justify-content:space-between;">
+      <div class="card-bottom" style="border-top:1px solid rgba(43,41,38,0.08);padding:1.2rem 1.6rem;display:flex;align-items:center;justify-content:space-between;">
         <span class="read-link">View Project <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         <span class="card-tag">Free · No Signup</span>
+      </div>
+    </a>
+    <a href="lookout.html" class="project-card">
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="source-badge" style="background:rgba(43,41,38,0.12);color:var(--gold);font-size:0.68rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:3px 10px;border-radius:2px;">Coming Soon</span>
+          <span class="card-date">2026</span>
+        </div>
+        <h2 class="card-title" style="font-size:1.6rem;margin:0.75rem 0 0.5rem;">2516 Lookout</h2>
+        <p style="font-size:0.85rem;color:rgba(43,41,38,0.5);font-style:italic;margin-bottom:0.75rem;">An AI analyst for small business owners.</p>
+        <p class="card-excerpt">Ask questions about your numbers in plain English, and get a text or email when something crosses a threshold you set. In development, demoed with data from a fictional company.</p>
+        <div style="margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:0.5rem;"><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">AI analyst</span><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">Alerts</span><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">Small business</span></div>
+      </div>
+      <div class="card-bottom" style="border-top:1px solid rgba(43,41,38,0.08);padding:1.2rem 1.6rem;display:flex;align-items:center;justify-content:space-between;">
+        <span class="read-link">Learn More <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        <span class="card-tag">Coming soon</span>
+      </div>
+    </a>
+    <a href="mailto:mark@2516technologies.com?subject=Waitlist%3A%20The%20Accessories%20Back%20Office&body=Hi%20Mark%2C%0A%0APlease%20add%20me%20to%20the%20waitlist%20for%20The%20Accessories%20Back%20Office.%0A%0AName%3A%0ABusiness%3A%0AWhat%20I%27d%20like%20to%20use%20it%20for%3A%0A" class="project-card">
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="source-badge" style="background:rgba(43,41,38,0.12);color:var(--gold);font-size:0.68rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:3px 10px;border-radius:2px;">Coming Soon</span>
+          <span class="card-date">2026</span>
+        </div>
+        <h2 class="card-title" style="font-size:1.6rem;margin:0.75rem 0 0.5rem;">The Accessories Back Office</h2>
+        <p style="font-size:0.85rem;color:rgba(43,41,38,0.5);font-style:italic;margin-bottom:0.75rem;">Coming soon: the back-end platform we have been building for accessories brands.</p>
+        <p class="card-excerpt">A CRM, brand website, sales analytics, and a member network for small accessories brands. It runs behind the scenes so founders can focus on design and customers.</p>
+        <div style="margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:0.5rem;"><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">CRM</span><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">Analytics</span><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">Small business</span></div>
+      </div>
+      <div class="card-bottom" style="border-top:1px solid rgba(43,41,38,0.08);padding:1.2rem 1.6rem;display:flex;align-items:center;justify-content:space-between;">
+        <span class="read-link">Join the Waitlist <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        <span class="card-tag">Coming soon</span>
+      </div>
+    </a>
+    <a href="https://colonoscopycompletion.com" target="_blank" rel="noopener" class="project-card">
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="source-badge" style="background:rgba(43,41,38,0.12);color:var(--gold);font-size:0.68rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:3px 10px;border-radius:2px;">Venture</span>
+          <span class="card-date">2026</span>
+        </div>
+        <h2 class="card-title" style="font-size:1.6rem;margin:0.75rem 0 0.5rem;">The Colonoscopy Completion System</h2>
+        <p style="font-size:0.85rem;color:rgba(43,41,38,0.5);font-style:italic;margin-bottom:0.75rem;">Colonoscopy, handled.</p>
+        <p class="card-excerpt">Infrastructure that helps health systems and care networks guide patients from a positive screening result through scheduling, prep, and a completed colonoscopy.</p>
+        <div style="margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:0.5rem;"><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">Healthcare</span><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">Care coordination</span><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">B2B</span></div>
+      </div>
+      <div class="card-bottom" style="border-top:1px solid rgba(43,41,38,0.08);padding:1.2rem 1.6rem;display:flex;align-items:center;justify-content:space-between;">
+        <span class="read-link">View Project <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        <span class="card-tag">colonoscopycompletion.com</span>
+      </div>
+    </a>
+    <a href="https://2516atlantic.com" target="_blank" rel="noopener" class="project-card">
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="source-badge" style="background:rgba(43,41,38,0.12);color:var(--gold);font-size:0.68rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:3px 10px;border-radius:2px;">Sub-brand</span>
+          <span class="card-date">2026</span>
+        </div>
+        <h2 class="card-title" style="font-size:1.6rem;margin:0.75rem 0 0.5rem;">2516 Atlantic</h2>
+        <p style="font-size:0.85rem;color:rgba(43,41,38,0.5);font-style:italic;margin-bottom:0.75rem;">US market entry for UK health tech.</p>
+        <p class="card-excerpt">A 2516 sub-brand that helps UK health tech companies plan a US launch: buyers, payment pathways, provider channels, regulatory considerations, and pilot design that investors find credible.</p>
+        <div style="margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:0.5rem;"><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">Market entry</span><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">Health tech</span><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">UK to US</span></div>
+      </div>
+      <div class="card-bottom" style="border-top:1px solid rgba(43,41,38,0.08);padding:1.2rem 1.6rem;display:flex;align-items:center;justify-content:space-between;">
+        <span class="read-link">View Project <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        <span class="card-tag">2516atlantic.com</span>
       </div>
     </a>
   </div>
@@ -1265,7 +1219,7 @@
   <!-- GUEST CONTRIBUTORS -->
   <div class="articles-grid" id="guest-grid">
 
-    <a href="https://2516technologies.substack.com/p/accessibility-is-where-the-future" target="_blank" rel="noopener"
+    <div role="link" tabindex="0" style="cursor:pointer" onclick="window.open('https://2516technologies.substack.com/p/accessibility-is-where-the-future','_blank','noopener')" onkeydown="if(event.key==='Enter')this.click()"
        class="article-card" data-source="guest">
       <div class="card-top">
         <div class="card-meta">
@@ -1281,7 +1235,7 @@
       <div class="card-bottom" style="flex-direction:column; align-items:flex-start; gap:0.6rem;">
         <a href="https://www.linkedin.com/in/meejarichards/" target="_blank" rel="noopener"
            onclick="event.stopPropagation();"
-           style="display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; color:rgba(255,255,255,0.55); text-decoration:none;">
+           style="display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; color:rgba(43,41,38,0.55); text-decoration:none;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           By Meeja Richards
         </a>
@@ -1293,7 +1247,7 @@
           <span class="card-tag">Accessibility</span>
         </div>
       </div>
-    </a>
+    </div>
 
   </div>
 
