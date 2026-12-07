@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masterclass | 2516 Technologies</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/masterclass/assets/mc.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/masterclass/assets/mc.js"></script>
+</head>
+<body>
+<nav class="nav">
+  <a href="/"><img src="/2516_logo_horizontal_light_warm.png" alt="2516 Technologies"></a>
+  <div class="nav-right"><a href="/masterclass/">Masterclasses</a><span id="nav-auth"></span></div>
+</nav>
+<main>
+  <div id="loading" class="spinner"></div>
+
+  <div id="no-access" hidden class="center">
+    <p class="eyebrow">Masterclass</p>
+    <h1 id="na-title">This class is for buyers</h1>
+    <p class="lead" id="na-text"></p>
+    <p style="margin-top:2rem" id="na-action"></p>
+  </div>
+
+  <article id="content" hidden>
+    <header class="center" style="margin-bottom:2rem">
+      <p class="eyebrow">Masterclass recording</p>
+      <h1 id="title"></h1>
+      <p class="lead" id="blurb"></p>
+    </header>
+    <div class="video" id="video"></div>
+    <p class="small center" style="margin-top:.75rem" id="video-link"></p>
+
+    <section id="topics-sec"><h2 class="center">What's covered</h2><div class="grid" id="topics"></div></section>
+    <section id="idea-sec"><h2 class="center">The big idea</h2><ul class="list" id="idea"></ul></section>
+    <section id="dl-sec"><h2 class="center">Class resources</h2><div class="grid" id="downloads"></div><div id="dl-msg" class="msg" role="alert" style="margin-top:1rem"></div></section>
+  </article>
+</main>
+<footer><span>© 2026 2516 Technologies</span><span>Questions? <a href="mailto:mark@2516technologies.com">mark@2516technologies.com</a></span></footer>
+<script>
+(async () => {
+  setupNav();
+  const slug = new URLSearchParams(location.search).get('c') || 'small-business-diy';
+  const show = (id) => { document.getElementById('loading').hidden = true; document.getElementById(id).hidden = false; };
+
+  const session = await currentSession();
+  if (!session) {
+    location.replace(`/masterclass/login.html?next=${encodeURIComponent(location.pathname + location.search)}`);
+    return;
+  }
+
+  const { data: cls } = await sb.from('classes')
+    .select('slug, title, blurb, price_cents, stripe_payment_link_url').eq('slug', slug).maybeSingle();
+  if (!cls) {
+    document.getElementById('na-title').textContent = 'Class not found';
+    document.getElementById('na-action').innerHTML = '<a class="btn" href="/masterclass/">See all classes</a>';
+    show('no-access');
+    return;
+  }
+  document.title = `${cls.title} | 2516 Technologies`;
+
+  const { data: content } = await sb.from('class_content').select('*').eq('slug', slug).maybeSingle();
+  if (!content) {
+    document.getElementById('na-text').textContent =
+      `You're logged in as ${session.user.email}, which doesn't have access to ${cls.title} yet.`;
+    let action = '<a class="btn btn-ghost" href="/masterclass/">See all classes</a>';
+    if (cls.stripe_payment_link_url) {
+      const url = new URL(cls.stripe_payment_link_url);
+      url.searchParams.set('prefilled_email', session.user.email);
+      action = `<a class="btn" href="${esc(url.toString())}">Buy for ${formatPrice(cls.price_cents)}</a> &nbsp; ` + action;
+    }
+    document.getElementById('na-action').innerHTML = action;
+    show('no-access');
+    return;
+  }
+
+  document.getElementById('title').textContent = cls.title;
+  document.getElementById('blurb').textContent = cls.blurb ?? '';
+
+  if (content.youtube_id) {
+    const id = encodeURIComponent(content.youtube_id);
+    document.getElementById('video').innerHTML =
+      `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${esc(cls.title)}"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    document.getElementById('video-link').innerHTML =
+      `Trouble playing? <a href="https://youtu.be/${id}" target="_blank" rel="noreferrer">Watch on YouTube</a>`;
+  } else {
+    document.getElementById('video').hidden = true;
+  }
+
+  const topics = content.topics ?? [];
+  document.getElementById('topics-sec').hidden = !topics.length;
+  document.getElementById('topics').innerHTML = topics.map((t) =>
+    `<div class="card"><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></div>`).join('');
+
+  const idea = content.big_idea ?? [];
+  document.getElementById('idea-sec').hidden = !idea.length;
+  document.getElementById('idea').innerHTML = idea.map((i) =>
+    `<li><strong>${esc(i.title)}.</strong> ${esc(i.text)}</li>`).join('');
+
+  const downloads = content.downloads ?? [];
+  document.getElementById('dl-sec').hidden = !downloads.length;
+  document.getElementById('downloads').innerHTML = downloads.map((d) =>
+    `<div class="card"><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p>
+      <div class="links">${(d.links ?? []).map((l) =>
+        `<button class="btn btn-ghost btn-sm" type="button" data-path="${esc(l.path)}">${esc(l.label)}</button>`).join('')}</div>
+    </div>`).join('');
+
+  // Files live in a private bucket; each click gets a link that works for 60 seconds.
+  document.getElementById('downloads').addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-path]');
+    if (!btn) return;
+    btn.disabled = true;
+    const path = btn.dataset.path;
+    const { data, error } = await sb.storage.from('classes')
+      .createSignedUrl(path, 60, { download: path.split('/').pop() });
+    btn.disabled = false;
+    if (error || !data?.signedUrl) {
+      showMsg(document.getElementById('dl-msg'), 'That file could not be downloaded. Please try again or email mark@2516technologies.com.', 'error');
+      return;
+    }
+    location.href = data.signedUrl;
+  });
+
+  show('content');
+})();
+</script>
+</body>
+</html>

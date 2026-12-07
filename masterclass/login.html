@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in | 2516 Technologies</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/masterclass/assets/mc.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/masterclass/assets/mc.js"></script>
+</head>
+<body>
+<nav class="nav">
+  <a href="/"><img src="/2516_logo_horizontal_light_warm.png" alt="2516 Technologies"></a>
+  <div class="nav-right"><a href="/masterclass/">Masterclasses</a><span id="nav-auth"></span></div>
+</nav>
+<main class="narrow">
+  <p class="eyebrow">Masterclasses</p>
+  <h1>Log in</h1>
+  <p class="lead">Your username is the email you paid with (or the one your invite was sent to).</p>
+
+  <form id="login">
+    <label>Email<input type="email" name="email" autocomplete="username" required></label>
+    <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+    <div id="msg" class="msg" role="alert"></div>
+    <button class="btn" type="submit">Log in</button>
+  </form>
+
+  <p class="small" style="margin-top:1.25rem"><a href="#" id="forgot-toggle">Forgot password or never set one?</a></p>
+
+  <form id="forgot" hidden>
+    <label>Email<input type="email" name="email" autocomplete="username" required></label>
+    <div id="forgot-msg" class="msg" role="alert"></div>
+    <button class="btn btn-ghost" type="submit">Email me a link</button>
+  </form>
+</main>
+<footer><span>© 2026 2516 Technologies</span><span>Questions? <a href="mailto:mark@2516technologies.com">mark@2516technologies.com</a></span></footer>
+<script>
+(async () => {
+  const next = safeNext('/masterclass/');
+  if (await currentSession()) { location.replace(next); return; }
+  setupNav();
+
+  const form = document.getElementById('login');
+  const msg = document.getElementById('msg');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button');
+    btn.disabled = true;
+    const { error } = await sb.auth.signInWithPassword({
+      email: form.email.value.trim(),
+      password: form.password.value,
+    });
+    btn.disabled = false;
+    if (error) { showMsg(msg, 'That email and password did not match. Try again or reset your password below.', 'error'); return; }
+    location.replace(next);
+  });
+
+  const forgot = document.getElementById('forgot');
+  document.getElementById('forgot-toggle').addEventListener('click', (e) => {
+    e.preventDefault();
+    forgot.hidden = !forgot.hidden;
+    if (form.email.value) forgot.email.value = form.email.value;
+  });
+  forgot.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = forgot.querySelector('button');
+    btn.disabled = true;
+    await sb.auth.resetPasswordForEmail(forgot.email.value.trim(), {
+      redirectTo: `${location.origin}/masterclass/set-password.html?next=${encodeURIComponent(next)}`,
+    });
+    btn.disabled = false;
+    // Same message either way, so the form doesn't reveal which emails have accounts.
+    showMsg(document.getElementById('forgot-msg'), 'If that email has a class, a link to set your password is on its way.', 'ok');
+  });
+})();
+</script>
+</body>
+</html>
