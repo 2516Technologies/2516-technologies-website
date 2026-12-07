@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masterclasses | 2516 Technologies</title>
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/masterclass/assets/mc.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/masterclass/assets/mc.js"></script>
+</head>
+<body>
+<nav class="nav">
+  <a href="/"><img src="/2516_logo_horizontal_light_warm.png" alt="2516 Technologies"></a>
+  <div class="nav-right"><a href="/masterclass/">Masterclasses</a><span id="nav-auth"></span></div>
+</nav>
+<main>
+  <header class="center">
+    <p class="eyebrow">2516 Technologies</p>
+    <h1>Masterclasses</h1>
+    <p class="lead">Recorded, hands-on sessions on building your own small business infrastructure. Buy a class once and keep access to the recording and every download.</p>
+  </header>
+  <h2 class="center">Classes</h2>
+  <div id="classes" class="grid"><div class="spinner"></div></div>
+  <p class="small center" style="margin-top:2rem">Already bought a class? <a href="/masterclass/login.html">Log in</a>. Your username is the email you paid with.</p>
+</main>
+<footer><span>© 2026 2516 Technologies</span><span>Questions? <a href="mailto:mark@2516technologies.com">mark@2516technologies.com</a></span></footer>
+<script>
+(async () => {
+  setupNav();
+  const box = document.getElementById('classes');
+  const session = await currentSession();
+
+  const { data: classes, error } = await sb.from('classes')
+    .select('slug, title, blurb, price_cents, stripe_payment_link_url')
+    .order('sort_order');
+  if (error) { box.innerHTML = '<p class="small">Could not load classes. Please refresh.</p>'; return; }
+
+  let owned = new Set();
+  if (session) {
+    const { data: access } = await sb.from('class_access').select('class_slug');
+    owned = new Set((access ?? []).map((a) => a.class_slug));
+  }
+
+  box.innerHTML = classes.map((c) => {
+    let action;
+    if (owned.has(c.slug)) {
+      action = `<a class="btn" href="/masterclass/class.html?c=${encodeURIComponent(c.slug)}">Open class</a>`;
+    } else if (c.stripe_payment_link_url) {
+      const url = new URL(c.stripe_payment_link_url);
+      if (session?.user?.email) url.searchParams.set('prefilled_email', session.user.email);
+      action = `<a class="btn" href="${esc(url.toString())}">Buy for ${formatPrice(c.price_cents)}</a>`;
+    } else {
+      action = `<span class="small">Available soon</span>`;
+    }
+    return `<div class="card">
+      <h3>${esc(c.title)}</h3>
+      <p>${esc(c.blurb)}</p>
+      <div class="price">${formatPrice(c.price_cents)}</div>
+      ${action}
+    </div>`;
+  }).join('') || '<p class="small">No classes yet.</p>';
+})();
+</script>
+</body>
+</html>
