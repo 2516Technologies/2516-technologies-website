@@ -58,7 +58,7 @@ export async function grantAccess(input: GrantInput): Promise<GrantResult> {
   const { data: link, error: linkErr } = await admin.auth.admin.generateLink({
     type: 'invite',
     email,
-    options: { redirectTo: `${SITE}/masterclass/set-password.html?next=${encodeURIComponent(classUrl)}` },
+    options: { data: { source: 'masterclass' }, redirectTo: `${SITE}/masterclass/set-password.html?next=${encodeURIComponent(classUrl)}` },
   });
 
   if (!linkErr && link?.properties?.action_link) {

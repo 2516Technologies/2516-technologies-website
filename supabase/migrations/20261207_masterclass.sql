@@ -1,5 +1,5 @@
 -- 2516 Technologies masterclass paywall
--- Run once in the Supabase SQL editor for project kgfmwlpqyxrvlitzjrml.
+-- Run once in the Supabase SQL editor for project dlbzrdvsfmltpelicemp (Ember Vine).
 
 -- 1. Classes: the public catalog (title, price, buy link). Anyone can read it.
 create table if not exists public.classes (
@@ -109,3 +109,22 @@ values (
   ]'::jsonb
 )
 on conflict (slug) do nothing;
+
+-- 6. Masterclass buyers share this project's logins with the Ember Vine demo store.
+--    Keep them out of the demo store's customer list (they still get a profile row).
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path to ''
+as $function$
+begin
+  insert into public.profiles (user_id) values (new.id);
+  if coalesce(new.raw_user_meta_data->>'source', '') <> 'masterclass' then
+    insert into public.customers (first_name, last_name, email, source, user_id)
+    values (coalesce(new.raw_user_meta_data->>'first_name', ''),
+            coalesce(new.raw_user_meta_data->>'last_name', ''),
+            coalesce(new.email, ''), 'Website signup', new.id);
+  end if;
+  return new;
+end $function$;

@@ -1,7 +1,7 @@
 // Shared Supabase client and helpers for the masterclass pages.
 // The anon key is public by design; Row Level Security decides what each visitor can read.
-const SUPABASE_URL = 'https://kgfmwlpqyxrvlitzjrml.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtnZm13bHBxeXhydmxpdHpqcm1sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg4NDQ3NTMsImV4cCI6MjA4NDQyMDc1M30.MR0zZeRdglsSrbK8jxmZL6fx79Ca4WEangbr7OARbMU';
+const SUPABASE_URL = 'https://dlbzrdvsfmltpelicemp.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_59xWbduomKLfw-mZK_1pRw_Pd1k28ha';
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: { persistSession: true, detectSessionInUrl: true, storageKey: 'mc-2516-auth' },

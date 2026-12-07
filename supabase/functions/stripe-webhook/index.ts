@@ -2,7 +2,8 @@
 import Stripe from 'npm:stripe@17';
 import { admin, grantAccess } from '../_shared/access.ts';
 
-const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY')!);
+// Only signature checking is used, so no secret API key is needed.
+const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? 'sk_not_needed');
 const webhookSecret = Deno.env.get('STRIPE_WEBHOOK_SECRET')!;
 const cryptoProvider = Stripe.createSubtleCryptoProvider();
 

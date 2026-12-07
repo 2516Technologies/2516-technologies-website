@@ -1,6 +1,8 @@
 # Masterclass paywall: setup
 
-These steps put the masterclass behind a login at `2516technologies.com/masterclass/`. They use the site's existing Supabase project (`kgfmwlpqyxrvlitzjrml`), Stripe Payment Links and Resend. Each class costs $49 and is bought separately.
+**Status (Dec 7, 2026):** steps 1, 4 and 5 are done (database, live Stripe product/Payment Link/webhook, functions deployed). Still to do: function secrets (in the Supabase dashboard), file upload, auth settings, attendee invites, merge.
+
+These steps put the masterclass behind a login at `2516technologies.com/masterclass/`. They use the Ember Vine Supabase project (`dlbzrdvsfmltpelicemp`), Stripe Payment Links and Resend. Each class costs $49 and is bought separately.
 
 ## How it works
 
@@ -46,7 +48,7 @@ The file names must match the paths in `class_content.downloads`.
 
 - **URL Configuration → Site URL:** `https://www.2516technologies.com`
 - **URL Configuration → Redirect URLs:** add `https://www.2516technologies.com/masterclass/**`
-- **Sign In / Providers → Allow new users to sign up: OFF.** Logins should only exist for buyers and people you invite, and invites still work with sign-up turned off. Turning it off also stops anyone from registering a buyer's email before the buyer does.
+- **Sign In / Providers → Confirm email: ON.** This project is shared with the Ember Vine demo store, which needs public sign-up, so sign-up stays on. Email confirmation is what stops someone registering a buyer's email and getting in.
 - **Email → SMTP:** set Resend as custom SMTP (host `smtp.resend.com`, port 465, user `resend`, password = a Resend API key, sender `masterclass@2516technologies.com`). Password-reset emails go through this. Supabase's built-in mailer is heavily rate-limited.
 
 ### 4. Stripe
@@ -66,7 +68,7 @@ The file names must match the paths in `class_content.downloads`.
 
    The Buy button stays hidden ("Available soon") until this is filled in.
 4. **Developers → Webhooks → Add endpoint:**
-   - URL: `https://kgfmwlpqyxrvlitzjrml.supabase.co/functions/v1/stripe-webhook`
+   - URL: `https://dlbzrdvsfmltpelicemp.supabase.co/functions/v1/stripe-webhook`
    - Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`
    - Copy the **signing secret** (`whsec_...`).
 
@@ -78,7 +80,7 @@ From the repo folder, with the [Supabase CLI](https://supabase.com/docs/guides/c
 
 ```bash
 supabase login
-supabase link --project-ref kgfmwlpqyxrvlitzjrml
+supabase link --project-ref dlbzrdvsfmltpelicemp
 
 openssl rand -hex 24   # copy this somewhere safe: it is your ADMIN_SECRET
 
@@ -98,7 +100,7 @@ supabase functions deploy grant-access   --no-verify-jwt
 ### 6. Give the Dec 3 attendees free access
 
 ```bash
-curl -X POST https://kgfmwlpqyxrvlitzjrml.supabase.co/functions/v1/grant-access \
+curl -X POST https://dlbzrdvsfmltpelicemp.supabase.co/functions/v1/grant-access \
   -H "x-admin-secret: YOUR_ADMIN_SECRET" \
   -H "Content-Type: application/json" \
   -d '{"class_slug":"small-business-diy","emails":["first@example.com","second@example.com"]}'
