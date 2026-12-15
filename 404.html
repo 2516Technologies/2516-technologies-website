@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found | 2516 Technologies</title>
+<meta name="robots" content="noindex">
+<script>
+  // GitHub Pages paths are case-sensitive, so /Masterclass (capital M) 404s.
+  // Send any masterclass URL to its lowercase path, keeping the query string and hash.
+  (function () {
+    var p = location.pathname;
+    if (/^\/masterclass(\/|$)/i.test(p) && p !== p.toLowerCase()) {
+      location.replace(p.toLowerCase() + location.search + location.hash);
+    }
+  })();
+</script>
+<style>
+  body{font-family:Inter,system-ui,sans-serif;background:#fbf9f5;color:#2b2926;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;text-align:center;padding:1.5rem}
+  a{color:#b5654a}
+</style>
+</head>
+<body>
+  <div>
+    <h1 style="font-weight:400">Page not found</h1>
+    <p>Try the <a href="/">2516 Technologies home page</a> or the <a href="/masterclass/">masterclasses</a>.</p>
+  </div>
+</body>
+</html>
