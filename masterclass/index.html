@@ -16,12 +16,66 @@
   Supabase/Stripe setup are untouched. The previous catalog page is in git history
   (commit 475c128) if you want to restore it.
 -->
+<style>
+/* Same header as the main site pages */
+:root{--accent-gold:#5e6b52;--text-muted:#6b6b6b}
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:1.1rem 3.5rem;background:rgba(251,249,245,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-brand{display:flex;align-items:center;gap:.9rem;text-decoration:none}
+.nav-wordmark{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--text)}
+.nav-links{display:flex;gap:0;list-style:none;justify-content:center}
+.nav-links a{display:block;padding:.45rem 1rem;font-size:.76rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--text)} .nav-links a.active{color:var(--accent-gold)}
+.nav-cta{background:var(--accent-gold);color:#fbf9f5;padding:.58rem 1.35rem;border-radius:3px;font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:opacity .2s,transform .15s;white-space:nowrap}
+.nav-cta:hover{opacity:.84;transform:translateY(-1px)}
+@media(max-width:768px){.nav{display:flex;justify-content:space-between;padding:1rem 1.5rem}.nav-astrato{display:none}}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.hamburger-line{width:22px;height:2px;background:var(--text);border-radius:2px;transition:all 0.3s}
+.hamburger.active .hamburger-line:nth-child(1){transform:rotate(45deg) translate(7px,7px)}
+.hamburger.active .hamburger-line:nth-child(2){opacity:0}
+.hamburger.active .hamburger-line:nth-child(3){transform:rotate(-45deg) translate(7px,-7px)}
+.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(251,249,245,0.98);border-bottom:1px solid var(--border);padding:1.5rem;flex-direction:column;gap:0;z-index:199}
+.mobile-menu.open{display:flex}
+.mobile-menu a{display:block;padding:0.9rem 0;font-size:0.82rem;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;border-bottom:1px solid var(--border);transition:color .2s}
+.mobile-menu a:last-child{border-bottom:none}
+.mobile-menu a:hover{color:var(--text)}
+.mobile-menu a.active{color:var(--accent-gold)}
+.mobile-menu .nav-cta{background:var(--accent-gold);color:#fbf9f5;padding:0.7rem 1.2rem;border-radius:3px;text-align:center;margin-top:0.8rem;font-weight:600;border-bottom:none}
+@media(max-width:768px){.hamburger{display:flex}.nav-links{display:none}}
+/*nav-fit*/.nav-links a{white-space:nowrap}@media(max-width:1180px){.nav-links a{padding:.45rem .6rem}}
+.nav{position:fixed}
+@media(max-width:900px){.nav-links{display:none}.hamburger{display:flex}}
+main{padding-top:8rem}
+</style>
 </head>
 <body>
 <nav class="nav">
-  <a href="/"><img src="/2516_logo_horizontal_light_warm.png" alt="2516 Technologies"></a>
-  <div class="nav-right"><a href="/masterclass/">Masterclasses</a></div>
+  <a href="/index.html" class="nav-brand">
+    <img src="/2516_logo_horizontal_light_warm.png" alt="2516 Technologies" style="height:32px;width:auto;">
+  </a>
+  <ul class="nav-links">
+    <li><a href="/index.html">Home</a></li>
+    <li><a href="/services.html">What You Gain</a></li>
+    <li><a href="/studio.html">Studio</a></li>
+    <li><a href="/speaking.html">Speaking</a></li><li><a href="/masterclass/" class="active">Masterclass</a></li>
+    <li><a href="/about.html">About</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <a href="/contact.html" class="nav-cta nav-astrato">Book a Call</a>
+  <button class="hamburger" aria-label="Toggle menu">
+    <span class="hamburger-line"></span>
+    <span class="hamburger-line"></span>
+    <span class="hamburger-line"></span>
+  </button>
 </nav>
+<div class="mobile-menu">
+<a href="/index.html">Home</a>
+    <a href="/services.html">What You Gain</a>
+    <a href="/studio.html">Studio</a>
+    <a href="/speaking.html">Speaking</a><a href="/masterclass/" class="active">Masterclass</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+  <a href="/contact.html" class="nav-cta">Book a Call</a>
+</div>
 <main>
   <header class="center">
     <p class="eyebrow">2516 Technologies</p>
@@ -55,5 +109,11 @@
   <p class="small center" style="margin-top:2.5rem">Questions? <a href="mailto:mark@2516technologies.com">mark@2516technologies.com</a></p>
 </main>
 <footer><span>© 2026 2516 Technologies</span><span>Questions? <a href="mailto:mark@2516technologies.com">mark@2516technologies.com</a></span></footer>
+<script>
+const hamburger=document.querySelector('.hamburger'),mobileMenu=document.querySelector('.mobile-menu');
+const setMenu=open=>{hamburger.classList.toggle('active',open);mobileMenu.classList.toggle('open',open)};
+hamburger.addEventListener('click',e=>{e.stopPropagation();setMenu(!mobileMenu.classList.contains('open'))});
+document.addEventListener('click',e=>{if(!mobileMenu.contains(e.target))setMenu(false)});
+</script>
 </body>
 </html>
