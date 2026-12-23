@@ -493,6 +493,10 @@
     .win-badge { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; white-space: nowrap; }
     .win-badge.live { background: rgba(94,107,82,0.14); color: #5e6b52; }
     .win-badge.soon { background: rgba(181,101,74,0.12); color: #b5654a; }
+    .win-owner { display: inline-block; align-self: flex-start; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 2px; margin-bottom: 0.6rem; border: 1px solid; }
+    .win-owner.product { color: #5e6b52; border-color: rgba(94,107,82,0.45); }
+    .win-owner.client { color: #b5654a; border-color: rgba(181,101,74,0.45); }
+    .win-owner.collab { color: #2b2926; border-color: rgba(43,41,38,0.35); }
     .win-title { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 400; line-height: 1.2; color: var(--text); margin-bottom: 0.5rem; }
     .win-card.soon .win-title { color: rgba(43,41,38,0.72); }
     .win-desc { font-size: 0.86rem; color: var(--text-muted); font-weight: 300; line-height: 1.6; flex: 1; }
@@ -849,60 +853,70 @@
       <div class="wins-grid">
       <div class="win-card">
         <div class="win-top"><span class="win-kind">Product &amp; brand</span><span class="win-badge live">Live</span></div>
+        <span class="win-owner product">2516 Product</span>
         <h3 class="win-title">Clasp</h3>
         <p class="win-desc">The business hub for small accessories brands: CRM, brand website, sales analytics and a member network in one place. Presenting it to Accessories Council members on February 3.</p>
         <div class="win-links"><a href="https://2516technologies.github.io/Clasp/" target="_blank" rel="noopener">Visit site <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a href="https://2516technologies.github.io/clasp-council-demo/" target="_blank" rel="noopener">Try the demo <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a href="https://www.loom.com/share/62997f0a69b94b1e93221fa2f19ed461" target="_blank" rel="noopener">Watch 5-min demo <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
       </div>
       <div class="win-card">
         <div class="win-top"><span class="win-kind">Web app</span><span class="win-badge live">Live</span></div>
+        <span class="win-owner product">2516 Product</span>
         <h3 class="win-title">Swatchd</h3>
         <p class="win-desc">A free color tool for colorblind developers, built with the Claude API. No signup, works on desktop and mobile.</p>
         <div class="win-links"><a href="swatchd.html">Try it <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
       </div>
       <div class="win-card">
         <div class="win-top"><span class="win-kind">Brand &amp; storefront</span><span class="win-badge live">Demo</span></div>
+        <span class="win-owner product">2516 Product</span>
         <h3 class="win-title">Ember Vine</h3>
         <p class="win-desc">A storefront and admin app for an invented small-batch hot sauce brand: shop, heat guide, subscriptions and wholesale pages, built with React and Supabase. No payments are taken.</p>
         <div class="win-links"><a href="https://2516technologies.github.io/Ember-Vine/" target="_blank" rel="noopener">See the demo <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
       </div>
       <div class="win-card">
         <div class="win-top"><span class="win-kind">Event brand &amp; website</span><span class="win-badge live">Live</span></div>
+        <span class="win-owner collab">Collaboration</span>
         <h3 class="win-title">Aperitifs and AI</h3>
         <p class="win-desc">Brand and invitation site for an evening on taste, place and AI for fashion founders, makers and suppliers in New York, co-hosted on November 11, 2026.</p>
         <div class="win-links"><a href="https://www.aperitifsandai.com" target="_blank" rel="noopener">Visit site <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
       </div>
       <div class="win-card">
         <div class="win-top"><span class="win-kind">Custom platform</span><span class="win-badge live">Demo</span></div>
+        <span class="win-owner client">Client</span>
         <h3 class="win-title">Women Who Lead Member Hub</h3>
         <p class="win-desc">A custom member platform for a women&#39;s leadership network: member directory and profiles, a connections map, events with suggested dinner seating, dues and payment follow-ups, guest surveys and 32 email templates. Shown with fictional members.</p>
         <div class="win-links"><a href="https://2516technologies.github.io/WomenWhoLead_dev/" target="_blank" rel="noopener">Try the demo <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
       </div>
       <div class="win-card">
         <div class="win-top"><span class="win-kind">Brand refresh &amp; website</span><span class="win-badge live">Preview</span></div>
+        <span class="win-owner client">Client</span>
         <h3 class="win-title">Work Nouveau</h3>
         <p class="win-desc">A brand refresh and full rebuild for an HR consultancy: new palette, WN monogram, team and speaking pages, and 23 blog posts carried over. Launching soon.</p>
         <div class="win-links"><a href="work/work-nouveau/index.html" target="_blank" rel="noopener">See the preview <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
       </div>
       <div class="win-card">
         <div class="win-top"><span class="win-kind">Brand &amp; website</span><span class="win-badge live">Live</span></div>
+        <span class="win-owner product">2516 Product</span>
         <h3 class="win-title">2516 Atlantic</h3>
         <p class="win-desc">Brand and website for a sub-brand that helps UK health tech companies plan their US launch.</p>
         <div class="win-links"><a href="https://2516atlantic.com" target="_blank" rel="noopener">Visit site <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
       </div>
       <div class="win-card">
         <div class="win-top"><span class="win-kind">Brand &amp; website</span><span class="win-badge live">Live</span></div>
+        <span class="win-owner product">2516 Product</span>
         <h3 class="win-title">The Colonoscopy Completion System</h3>
         <p class="win-desc">Brand, name and website for a care coordination venture that guides patients from a positive screening to a completed colonoscopy.</p>
         <div class="win-links"><a href="https://colonoscopycompletion.com" target="_blank" rel="noopener">Visit site <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
       </div>
       <div class="win-card">
         <div class="win-top"><span class="win-kind">Web app &middot; Demo</span><span class="win-badge live">Live</span></div>
+        <span class="win-owner product">2516 Product</span>
         <h3 class="win-title">2516 Lookout</h3>
         <p class="win-desc">An AI analyst for small business owners: ask about your numbers in plain English and get alerts when something changes. Demoed with a fictional company&#39;s data.</p>
         <div class="win-links"><a href="https://small-business-analy-casb.bolt.host/" target="_blank" rel="noopener">Try the app <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a href="lookout.html">Learn more <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
       </div>
       <div class="win-card">
         <div class="win-top"><span class="win-kind">Custom platform</span><span class="win-badge live">Live</span></div>
+        <span class="win-owner client">Client</span>
         <h3 class="win-title">CEOnyx</h3>
         <p class="win-desc">A multi-day CEO diagnostic built for J Force: founders log their time in 15-minute blocks, every activity is classed by enterprise value, and reports show which roles to hand off.</p>
         <div class="win-links"><a href="ceonyx.html">See the screens <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
