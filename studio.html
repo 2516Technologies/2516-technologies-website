@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Writing — 2516 Technologies</title>
+  <title>Work &amp; Writing — 2516 Technologies</title>
   <meta name="description" content="Perspectives, case studies, and projects from 2516 Technologies on data strategy, AI, and building practical tools for small and mid-size businesses." />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -481,6 +481,26 @@
       .substack-cta { flex-direction: column; text-align: center; }
     }
 
+
+    /* WINS */
+    .wins-wrap { margin-bottom: 3.5rem; scroll-margin-top: 90px; }
+    .wins-intro { font-size: 0.92rem; color: var(--text-muted); font-weight: 300; max-width: 640px; margin: -0.6rem 0 1.6rem; }
+    .wins-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.4rem; }
+    .win-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 2px; padding: 1.5rem 1.5rem 1.3rem; display: flex; flex-direction: column; }
+    .win-card.soon { background: rgba(43,41,38,0.03); border-style: dashed; }
+    .win-top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.9rem; }
+    .win-kind { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); }
+    .win-badge { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; white-space: nowrap; }
+    .win-badge.live { background: rgba(94,107,82,0.14); color: #5e6b52; }
+    .win-badge.soon { background: rgba(181,101,74,0.12); color: #b5654a; }
+    .win-title { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 400; line-height: 1.2; color: var(--text); margin-bottom: 0.5rem; }
+    .win-card.soon .win-title { color: rgba(43,41,38,0.72); }
+    .win-desc { font-size: 0.86rem; color: var(--text-muted); font-weight: 300; line-height: 1.6; flex: 1; }
+    .win-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid rgba(43,41,38,0.08); }
+    .win-links a { font-size: 0.74rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+    .win-links a:hover { color: var(--text); }
+    .win-links .muted { font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); }
+
     /* hidden filter */
     [data-source].hidden { display: none; }
 
@@ -658,8 +678,8 @@
   <!-- HERO -->
   <section class="page-hero">
     <div class="page-hero-inner">
-      <h1>Perspectives on<br><em>Decision Intelligence</em></h1>
-      <p>On data strategy, AI readiness, and the discipline required to turn information into action.</p>
+      <h1>Things I&#39;ve built,<br><em>and what I&#39;ve learned</em></h1>
+      <p>Brands, websites and tools built for small and mid-size businesses, plus writing on AI, data and running a lean company.</p>
       <div class="hero-divider"></div>
     </div>
   </section>
@@ -667,6 +687,7 @@
   <!-- FILTER BAR -->
   <div class="filter-bar">
     <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="wins">Wins</button>
     <button class="filter-btn" data-filter="substack">Substack</button>
     <button class="filter-btn" data-filter="linkedin">LinkedIn</button>
     <button class="filter-btn" data-filter="external">Featured In</button>
@@ -681,6 +702,7 @@
   <div class="filter-select-wrap">
     <select class="filter-select" id="filter-select">
       <option value="all">All</option>
+      <option value="wins">Wins</option>
       <option value="substack">Substack</option>
       <option value="linkedin">LinkedIn</option>
       <option value="external">Featured In</option>
@@ -694,7 +716,7 @@
   <div data-source="substack-cta" style="max-width:1140px; margin: 2rem auto 0; padding-left:2rem; padding-right:2rem;">
     <div class="substack-cta-text">
       <h3>Follow along on Substack</h3>
-      <p>New pieces on Decision Intelligence, AI strategy, and the data discipline that separates winners from noise.</p>
+      <p>New pieces on AI, data, and building a small business that runs on good systems.</p>
     </div>
     <a href="https://2516technologies.substack.com" target="_blank" rel="noopener" class="cta-btn">
       Subscribe Free
@@ -783,7 +805,7 @@
         </svg>
         <div>
           <div style="font-family:'Fraunces',serif; font-size:1.1rem; font-weight:500; color:#2b2926; line-height:1.2;">Mark Henning &mdash; Resume</div>
-          <div style="font-size:0.76rem; color:rgba(43,41,38,0.38); margin-top:3px; font-weight:300;">Director, Data &amp; AI Strategy &middot; Fractional CDO &middot; 15+ years in regulated industries</div>
+          <div style="font-size:0.76rem; color:rgba(43,41,38,0.38); margin-top:3px; font-weight:300;">Founder, 2516 Technologies &middot; Data &amp; AI builds for small and mid-size businesses &middot; 10+ years</div>
         </div>
       </div>
       <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:#5e6b52; white-space:nowrap;">
@@ -817,6 +839,83 @@
 
   <main class="studio-section">
 
+
+    <!-- WINS: brand, website and build work.
+         To move a Coming Soon card to live once the client approves: change class="win-card soon" to class="win-card",
+         change the badge to <span class="win-badge live">Live</span>, add the client name, and replace the
+         "Case study on the way" line with links. -->
+    <section class="wins-wrap" id="wins" data-source="wins">
+      <div class="section-label">Wins</div>
+      <p class="wins-intro">Brands, websites and tools I&#39;ve designed and built. Client work marked Coming Soon will be added as each client signs off.</p>
+      <div class="wins-grid">
+      <div class="win-card">
+        <div class="win-top"><span class="win-kind">Product &amp; brand</span><span class="win-badge live">Live</span></div>
+        <h3 class="win-title">Clasp</h3>
+        <p class="win-desc">The business hub for small accessories brands: CRM, brand website, sales analytics and a member network in one place. Presenting it to Accessories Council members on February 3.</p>
+        <div class="win-links"><a href="https://2516technologies.github.io/Clasp/" target="_blank" rel="noopener">Visit site <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a href="https://2516technologies.github.io/clasp-council-demo/" target="_blank" rel="noopener">Try the demo <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a href="https://www.loom.com/share/62997f0a69b94b1e93221fa2f19ed461" target="_blank" rel="noopener">Watch 5-min demo <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+      </div>
+      <div class="win-card">
+        <div class="win-top"><span class="win-kind">Rebrand &amp; website</span><span class="win-badge live">Live</span></div>
+        <h3 class="win-title">2516 Technologies</h3>
+        <p class="win-desc">A full rebrand of this site: new cream, terracotta and sage identity, new type, and a rebuilt site aimed at small and mid-size businesses.</p>
+        <div class="win-links"><a href="index.html">Visit site <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+      </div>
+      <div class="win-card">
+        <div class="win-top"><span class="win-kind">Brand &amp; website</span><span class="win-badge live">Live</span></div>
+        <h3 class="win-title">2516 Atlantic</h3>
+        <p class="win-desc">Brand and website for a sub-brand that helps UK health tech companies plan their US launch.</p>
+        <div class="win-links"><a href="https://2516atlantic.com" target="_blank" rel="noopener">Visit site <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+      </div>
+      <div class="win-card">
+        <div class="win-top"><span class="win-kind">Brand &amp; website</span><span class="win-badge live">Live</span></div>
+        <h3 class="win-title">The Colonoscopy Completion System</h3>
+        <p class="win-desc">Brand, name and website for a care coordination venture that guides patients from a positive screening to a completed colonoscopy.</p>
+        <div class="win-links"><a href="https://colonoscopycompletion.com" target="_blank" rel="noopener">Visit site <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+      </div>
+      <div class="win-card">
+        <div class="win-top"><span class="win-kind">Web app</span><span class="win-badge live">Live</span></div>
+        <h3 class="win-title">Swatchd</h3>
+        <p class="win-desc">A free color tool for colorblind developers, built with the Claude API. No signup, works on desktop and mobile.</p>
+        <div class="win-links"><a href="swatchd.html">Try it <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+      </div>
+      <div class="win-card">
+        <div class="win-top"><span class="win-kind">Web app &middot; In development</span><span class="win-badge live">Live</span></div>
+        <h3 class="win-title">2516 Lookout</h3>
+        <p class="win-desc">An AI analyst for small business owners: ask about your numbers in plain English and get alerts when something changes. Demoed with a fictional company&#39;s data.</p>
+        <div class="win-links"><a href="lookout.html">Learn more <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+      </div>
+      <div class="win-card soon">
+        <div class="win-top"><span class="win-kind">Website redesign</span><span class="win-badge soon">Coming Soon</span></div>
+        <h3 class="win-title">HR consultancy website</h3>
+        <p class="win-desc">A full brand refresh and rebuild for a small HR consulting firm: new palette, monogram, team and speaking pages, and a migrated blog.</p>
+        <div class="win-links"><span class="muted">Case study on the way</span></div>
+      </div>
+      <div class="win-card soon">
+        <div class="win-top"><span class="win-kind">Custom platform</span><span class="win-badge soon">Coming Soon</span></div>
+        <h3 class="win-title">Membership management platform</h3>
+        <p class="win-desc">A member database, dues and events platform built to replace an off-the-shelf chapter tool for a professional organization.</p>
+        <div class="win-links"><span class="muted">Case study on the way</span></div>
+      </div>
+      <div class="win-card soon">
+        <div class="win-top"><span class="win-kind">Custom tool</span><span class="win-badge soon">Coming Soon</span></div>
+        <h3 class="win-title">CEO diagnostic tool</h3>
+        <p class="win-desc">A guided assessment that helps chief executives see where their company stands and what to work on next.</p>
+        <div class="win-links"><span class="muted">Case study on the way</span></div>
+      </div>
+      <div class="win-card soon">
+        <div class="win-top"><span class="win-kind">Custom app</span><span class="win-badge soon">Coming Soon</span></div>
+        <h3 class="win-title">Operations app for a trading company</h3>
+        <p class="win-desc">An audit of how the business runs today, followed by a custom app to replace spreadsheets and manual steps.</p>
+        <div class="win-links"><span class="muted">Case study on the way</span></div>
+      </div>
+      <div class="win-card soon">
+        <div class="win-top"><span class="win-kind">Custom app</span><span class="win-badge soon">Coming Soon</span></div>
+        <h3 class="win-title">Real estate app</h3>
+        <p class="win-desc">A custom app built for a real estate business to keep listings, clients and follow-ups in one place.</p>
+        <div class="win-links"><span class="muted">Case study on the way</span></div>
+      </div>
+      </div>
+    </section>
 
     <div class="section-label" data-source="articles-label">Articles &amp; Essays</div>
     <div class="articles-grid" id="articles-grid">
@@ -868,6 +967,29 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </span>
           <span class="card-tag">Consulting</span>
+        </div>
+      </a>
+
+      <!-- Accessories Council speaker series -->
+      <a href="https://accessoriescouncil.org/events/1812" target="_blank" rel="noopener"
+         class="article-card" data-source="external">
+        <div class="card-top">
+          <div class="card-meta">
+            <span class="source-badge external">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              Accessories Council
+            </span>
+            <span class="card-date">Feb 3, 2027</span>
+          </div>
+          <h2 class="card-title">An Introduction to Clasp: Building the Digital Backbone of Your Brand</h2>
+          <p class="card-excerpt">A live session in the Accessories Council speaker series introducing Clasp, the new business hub for accessories brands. Wednesday, February 3, 10 to 11 AM ET.</p>
+        </div>
+        <div class="card-bottom">
+          <span class="read-link">
+            View Event
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+          <span class="card-tag">Speaker Series</span>
         </div>
       </a>
 
@@ -1101,7 +1223,7 @@
       </a>
 
       <!-- AI is Jazz (Substack) -->
-      <a href="https://2516technologies.substack.com" target="_blank" rel="noopener" class="article-card" data-source="substack">
+      <a href="https://2516technologies.substack.com/p/ai-is-jazz" target="_blank" rel="noopener" class="article-card" data-source="substack">
         <div class="card-top">
           <div class="card-meta">
             <span class="source-badge substack">
@@ -1167,20 +1289,20 @@
         <span class="card-tag">Coming soon</span>
       </div>
     </a>
-    <a href="mailto:mark@2516technologies.com?subject=Waitlist%3A%20The%20Accessories%20Back%20Office&body=Hi%20Mark%2C%0A%0APlease%20add%20me%20to%20the%20waitlist%20for%20The%20Accessories%20Back%20Office.%0A%0AName%3A%0ABusiness%3A%0AWhat%20I%27d%20like%20to%20use%20it%20for%3A%0A" class="project-card">
+    <a href="https://2516technologies.github.io/Clasp/" target="_blank" rel="noopener" class="project-card">
       <div class="project-body">
         <div class="project-meta">
-          <span class="source-badge" style="background:rgba(43,41,38,0.12);color:var(--gold);font-size:0.68rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:3px 10px;border-radius:2px;">Coming Soon</span>
+          <span class="source-badge" style="background:rgba(43,41,38,0.12);color:var(--gold);font-size:0.68rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:3px 10px;border-radius:2px;">Waitlist Open</span>
           <span class="card-date">2026</span>
         </div>
-        <h2 class="card-title" style="font-size:1.6rem;margin:0.75rem 0 0.5rem;">The Accessories Back Office</h2>
-        <p style="font-size:0.85rem;color:rgba(43,41,38,0.5);font-style:italic;margin-bottom:0.75rem;">Coming soon: the back-end platform we have been building for accessories brands.</p>
+        <h2 class="card-title" style="font-size:1.6rem;margin:0.75rem 0 0.5rem;">Clasp</h2>
+        <p style="font-size:0.85rem;color:rgba(43,41,38,0.5);font-style:italic;margin-bottom:0.75rem;">The business hub for small accessories brands.</p>
         <p class="card-excerpt">A CRM, brand website, sales analytics, and a member network for small accessories brands. It runs behind the scenes so founders can focus on design and customers.</p>
-        <div style="margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:0.5rem;"><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">CRM</span><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">Analytics</span><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">Small business</span></div>
+        <div style="margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:0.5rem;"><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">CRM</span><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">Brand website</span><span style="font-size:0.72rem;padding:3px 10px;border-radius:2px;background:rgba(201,121,90,0.15);color:#b5654a;font-weight:500;">Analytics</span></div>
       </div>
       <div class="card-bottom" style="border-top:1px solid rgba(43,41,38,0.08);padding:1.2rem 1.6rem;display:flex;align-items:center;justify-content:space-between;">
-        <span class="read-link">Join the Waitlist <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        <span class="card-tag">Coming soon</span>
+        <span class="read-link">View Project <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        <span class="card-tag">Waitlist open</span>
       </div>
     </a>
     <a href="https://colonoscopycompletion.com" target="_blank" rel="noopener" class="project-card">
@@ -1257,7 +1379,7 @@
     <div class="coming-soon-inner">
       <div class="coming-soon-badge">Coming Soon</div>
       <h2>Voices worth<br><em>listening to</em></h2>
-      <p>We&#39;re curating a set of guest contributors — practitioners, operators, and domain experts who think carefully about data, AI, and the decisions that matter in regulated industries.</p>
+      <p>We&#39;re curating a set of guest contributors — practitioners, operators, and domain experts who think carefully about data, AI, and the decisions that matter for growing businesses.</p>
       <div class="coming-soon-divider">
         <div class="coming-soon-bars">
           <span></span><span></span><span></span><span></span>
@@ -1371,6 +1493,15 @@
         });
       });
     });
+
+    // Open the Wins view when the page is linked as studio#wins
+    if (location.hash === '#wins') {
+      const winsBtn = document.querySelector('.filter-btn[data-filter="wins"]');
+      if (winsBtn) winsBtn.click();
+      if (filterSelect) filterSelect.value = 'wins';
+      const winsEl = document.getElementById('wins');
+      if (winsEl) setTimeout(() => winsEl.scrollIntoView(), 50);
+    }
   </script>
 
 </body>
